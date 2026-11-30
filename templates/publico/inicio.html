@@ -4,12 +4,13 @@
 {% block conteudo %}
 {% include "components/abertura.html" %}
 
-{#- Trilho cinematográfico (padrão Framerate portado para CSS + JS, sem vídeo).
+{#- Trilho cinematográfico (padrão Framerate portado para CSS + JS, com vídeo controlado pela rolagem).
     O trilho tem várias alturas de tela; o palco fica fixo e a rolagem avança o "filme":
-      ato 1 - o título à frente e a foto da equipe num painel de vidro, que se endireita e cresce até a tela cheia;
-      ato 2 - sobre a foto, as manchetes trocam conforme o progresso, com o medidor 00-100 no canto.
-    static/js/site.js só escreve variáveis CSS (--p, --a1, --escala...). Sem JavaScript ou com movimento
-    reduzido o trilho vira uma seção comum: título, foto e botões, nada se move. -#}
+      ato 1 - o título à frente e o vídeo da fachada num painel de vidro, que se endireita e cresce até a tela cheia;
+      ato 2 - sobre o vídeo, as manchetes trocam conforme o progresso, com o medidor 00-100 no canto.
+    O vídeo (gerado no Google Flow a partir da foto real da fachada) não toca sozinho: static/js/site.js
+    leva o currentTime ao progresso da rolagem, para a frente e para trás, como nas páginas de produto da Apple.
+    Sem JavaScript ou com movimento reduzido o trilho vira uma seção comum: título, o pôster parado e botões. -#}
 <section class="trilho" data-trilho aria-labelledby="hero-titulo">
     <div class="palco palco--filme escuro" data-palco>
         <div class="palco__fundo" aria-hidden="true"></div>
@@ -28,13 +29,14 @@
             </div>
         </div>
 
-        <div class="filme" data-filme>
-            <picture>
-                <source media="(max-width: 880px)" srcset="{{ url_for('static', filename='img/hero-equipe-mobile.webp') }}">
-                <img src="{{ url_for('static', filename='img/hero-equipe-desktop.webp') }}"
-                     alt="Quatro integrantes da equipe da MFV Advocacia na sala de reuniões do escritório"
-                     width="1366" height="613" fetchpriority="high" decoding="async">
-            </picture>
+        <div class="filme" data-filme role="img"
+             aria-label="Letreiro da fachada da MFV Advocacia ao anoitecer: o monograma e o nome do escritório em metal dourado sobre mármore preto">
+            <video class="filme__video" data-video muted playsinline preload="auto" disablepictureinpicture
+                   poster="{{ url_for('static', filename='img/hero-fachada-poster.webp') }}"
+                   width="1280" height="720" aria-hidden="true" tabindex="-1">
+                <source media="(orientation: portrait)" src="{{ url_for('static', filename='video/hero-fachada-vertical.mp4') }}" type="video/mp4">
+                <source src="{{ url_for('static', filename='video/hero-fachada.mp4') }}" type="video/mp4">
+            </video>
             <div class="filme__veu" aria-hidden="true"></div>
         </div>
 
@@ -70,6 +72,11 @@
     <div class="contentor">
         <p class="afirmacao" id="afirmacao" data-palavras>Bárbara e Higor construíram a parceria desde o ensino médio e a levaram para a advocacia. Em {{ escritorio.fundacao }}, escolheram Sousa como sede do escritório.</p>
         <p class="afirmacao__fonte">Resumo da história contada no site oficial do escritório.</p>
+        <figure class="afirmacao__foto foto-cartao" data-tilt>
+            <img src="{{ url_for('static', filename='img/hero-equipe-desktop.webp') }}"
+                 alt="Quatro integrantes da equipe da MFV Advocacia na sala de reuniões do escritório"
+                 width="1366" height="613" loading="lazy" decoding="async">
+        </figure>
     </div>
 </section>
 

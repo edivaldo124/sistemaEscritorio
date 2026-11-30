@@ -15,6 +15,7 @@
   const palco = document.querySelector("[data-palco]");
   const trilho = document.querySelector("[data-trilho]");
   const filme = palco ? palco.querySelector("[data-filme]") : null;
+  const video = filme ? filme.querySelector("[data-video]") : null;
   const atos = palco ? Array.from(palco.querySelectorAll("[data-ato]")) : [];
   const manchetes = palco ? Array.from(palco.querySelectorAll("[data-manchetes] .manchete")) : [];
   const medidorFill = document.querySelector("[data-medidor-fill]");
@@ -42,8 +43,8 @@
     });
   }
 
-  // 2. Abertura: some quando as fontes e a foto da equipe estão prontas (mínimo 0,9 s para a varredura ser
-  //    vista, cão de guarda de 2,5 s). "pronto" no <html> libera a rolagem e dispara a entrada do título.
+  // 2. Abertura: some quando as fontes e o primeiro quadro do vídeo estão prontos (mínimo 0,9 s para a varredura
+  //    ser vista, cão de guarda de 2,5 s). "pronto" no <html> libera a rolagem e dispara a entrada do título.
   const abertura = document.querySelector("[data-abertura]");
   const concluirAbertura = () => {
     html.classList.add("pronto");
@@ -61,13 +62,12 @@
   };
   if (abertura && anima && html.classList.contains("abertura-pendente")) {
     const inicio = performance.now();
-    const foto = filme ? filme.querySelector("img") : null;
     const esperas = [document.fonts ? document.fonts.ready : Promise.resolve()];
-    if (foto && !foto.complete) {
+    if (video && video.readyState < 2) {
       esperas.push(
         new Promise((resolver) => {
-          foto.addEventListener("load", resolver, { once: true });
-          foto.addEventListener("error", resolver, { once: true });
+          video.addEventListener("loadeddata", resolver, { once: true });
+          video.addEventListener("error", resolver, { once: true });
         })
       );
     }
@@ -101,8 +101,44 @@
 
   // 4. Trilho cinematográfico da Home. O progresso p (0 a 1) da rolagem dentro do trilho vira:
   //    ato 1 (p até 0,24): o painel se endireita, perde o raio e cresce até cobrir o palco;
-  //    ato 2 (o resto): as manchetes dividem o progresso em partes iguais, como no padrão Framerate.
+  //    ato 2 (o resto): as manchetes dividem o progresso em partes iguais, como no padrão Framerate;
+  //    e, no trilho inteiro, o tempo do vídeo da fachada (p = 0 é o primeiro quadro, p = 1 o último).
   const temTrilho = Boolean(trilho && palco && filme && anima);
+
+  // O vídeo não toca sozinho: a rolagem leva o currentTime para a frente e para trás. Um seek por vez;
+  // enquanto o navegador busca um quadro, o alvo seguinte espera o evento "seeked".
+  let duracao = 0;
+  let tempoAlvo = 0;
+  const buscarQuadro = () => {
+    if (!duracao || video.seeking) return;
+    if (Math.abs(video.currentTime - tempoAlvo) > 0.02) video.currentTime = tempoAlvo;
+  };
+  if (video && temTrilho) {
+    video.pause();
+    const lerDuracao = () => {
+      duracao = Number.isFinite(video.duration) ? video.duration : 0;
+      buscarQuadro();
+    };
+    if (video.readyState >= 1) lerDuracao();
+    else video.addEventListener("loadedmetadata", lerDuracao, { once: true });
+    video.addEventListener("seeked", buscarQuadro);
+    // Safari no iPhone só pinta o quadro buscado depois que o vídeo tocou uma vez: toca e pausa no primeiro toque.
+    window.addEventListener(
+      "touchstart",
+      () => {
+        const tentativa = video.play();
+        if (tentativa)
+          tentativa.then(
+            () => {
+              video.pause();
+              buscarQuadro();
+            },
+            () => {}
+          );
+      },
+      { once: true, passive: true }
+    );
+  }
   const ATO1 = 0.24;
   let cobertura = { escala: 1, dx: 0, dy: 0 };
   let alvoP = 0;
@@ -141,6 +177,11 @@
     estilo.setProperty("--dy", `${(cobertura.dy * a1).toFixed(1)}px`);
     estilo.setProperty("--inclina", `${((1 - a1) * 12).toFixed(2)}deg`);
     estilo.setProperty("--veu", (a1 * (0.86 + 0.14 * q)).toFixed(3));
+
+    if (duracao) {
+      tempoAlvo = Math.min(p * duracao, duracao - 0.05);
+      buscarQuadro();
+    }
 
     // Manchetes: a ativa entra de baixo, as anteriores saem por cima (classes; o CSS faz a transição).
     const indice = p < ATO1 ? -1 : Math.min(manchetes.length - 1, Math.floor(q * manchetes.length));

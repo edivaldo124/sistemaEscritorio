@@ -361,8 +361,9 @@
     opacity: calc(1 - var(--a1) * 2.4);
 }
 
-/* O filme: a foto da equipe. Nasce como painel de vidro inclinado e, com a rolagem, se endireita,
-   perde o raio e cresce até cobrir o palco (escala e deslocamento medidos por site.js). */
+/* O filme: o vídeo da fachada (gerado no Google Flow a partir da foto real). Nasce como painel de vidro
+   inclinado e, com a rolagem, se endireita, perde o raio e cresce até cobrir o palco (escala e deslocamento
+   medidos por site.js); ao mesmo tempo a rolagem avança o vídeo, do letreiro inteiro ao monograma. */
 .filme {
     position: relative;
     z-index: 1;
@@ -381,16 +382,15 @@
     will-change: transform;
 }
 
-.filme picture {
+.filme__video {
     display: block;
-    height: 100%;
-}
-
-.filme img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
+    /* o painel corta o vídeo em cima e embaixo: o recorte sobe com a rolagem, acompanhando a câmera que vai do
+       letreiro (no meio do quadro) ao monograma (no alto do quadro) */
+    object-position: 50% calc(42% - 27% * var(--p));
+    background: var(--obsidiana);
     transform: scale(1.03) translate3d(calc(var(--mx) * -0.18 * var(--a1)), calc(var(--my) * -0.18 * var(--a1)), 0);
 }
 
@@ -706,6 +706,35 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
     text-align: left;
 }
 
+/* Foto de fundo das páginas internas (natureza-morta gerada com IA, ilustrativa). Os objetos ficam no terço
+   direito; o véu escurece o lado esquerdo, onde ficam o rótulo, o título e o texto. */
+.palco__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.palco__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% 50%;
+    transform: translate3d(0, calc(var(--sy) * 0.12), 0) scale(1.04);
+}
+
+.palco__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(var(--obsidiana-rgb), 0.96) 0%, rgba(var(--obsidiana-rgb), 0.82) 38%,
+            rgba(var(--obsidiana-rgb), 0.35) 70%, rgba(var(--obsidiana-rgb), 0.2) 100%),
+        linear-gradient(to top, var(--obsidiana) 0%, transparent 30%);
+}
+
+.palco--com-foto .palco__monograma {
+    display: none;
+}
+
 .palco--pagina .palco__monograma {
     left: auto;
     right: -6%;
@@ -799,6 +828,17 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
     font-size: var(--texto-pequeno);
     text-align: center;
     color: var(--luz-3);
+}
+
+/* A foto da equipe saiu do topo (o vídeo da fachada entrou lá) e fecha a história dos sócios */
+.afirmacao__foto {
+    max-width: 1000px;
+    margin: var(--espaco-48) auto 0;
+}
+
+.afirmacao__foto img {
+    width: 100%;
+    height: auto;
 }
 
 .anima .palavra {
@@ -1263,13 +1303,16 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
         min-height: 600px;
     }
 
+    /* No celular o painel fica em pé, perto do 9:16 do vídeo vertical: ao crescer até cobrir a tela alta,
+       o recorte do vídeo continua pequeno e o monograma do fim aparece inteiro. */
     .filme {
+        width: min(58vw, 340px);
         height: min(48svh, 600px);
         margin-top: var(--espaco-24);
     }
 
-    .filme img {
-        object-position: 50% 25%;
+    .filme__video {
+        object-position: 50% calc(42% - 34% * var(--p));
     }
 
     .ato--filme {
