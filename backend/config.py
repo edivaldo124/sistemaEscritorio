@@ -34,6 +34,9 @@ def get_database_url() -> str:
         return env_url.replace("postgres://", "postgresql://", 1).replace(
             "postgresql://", "postgresql+psycopg://", 1
         )
+    if os.environ.get("VERCEL"):
+        # Na Vercel o disco da função é só leitura, exceto /tmp; o banco recomeça a cada instância.
+        return "sqlite:////tmp/mfv.db"
     return f"sqlite:///{DEFAULT_SQLITE_PATH}"
 
 

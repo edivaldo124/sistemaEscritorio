@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "app.py",
+      "use": "@vercel/python",
+      "config": {
+        "excludeFiles": "{node_modules/**,.next/**,app/**,components/**,lib/**,prisma/**,tests/**,backend/tests/**,docs/**,.agents/**,.agent/**,.claude/**}"
+      }
+    },
+    { "src": "static/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "app.py" }
+  ]
+}

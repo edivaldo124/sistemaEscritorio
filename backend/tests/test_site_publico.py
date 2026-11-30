@@ -16,6 +16,7 @@ from typing import List, Set
 from unittest import mock
 from urllib.parse import urlparse
 
+from backend.config import get_database_url
 from backend.database import get_engine
 from servicos.conteudo_publico import MANCHETES_INICIO
 from servidor import criar_aplicacao
@@ -76,6 +77,17 @@ class SitePublicoTestCase(unittest.TestCase):
         resposta = cliente.get("/api/clientes", headers={"X-MFV-Role": "SOCIO"})
         self.assertEqual(resposta.status_code, 404)
         self.assertEqual(cliente.post("/api/auth/login", json={"email": "barbara@mfv.adv.br", "pin": "19571"}).status_code, 404)
+
+    def test_na_vercel_sem_variaveis_o_sistema_interno_fica_fechado(self) -> None:
+        with mock.patch.dict(os.environ, {"VERCEL": "1"}):
+            for nome in ("MODO_PUBLICO", "PYTHON_DATABASE_URL", "DATABASE_URL"):
+                os.environ.pop(nome, None)
+            self.assertEqual(get_database_url(), "sqlite:////tmp/mfv.db")
+            cliente = criar_aplicacao(f"sqlite:///{self.db_path}").test_client()
+        self.assertEqual(cliente.get("/").status_code, 200)
+        for rota in ("/api/clientes", "/login", "/painel"):
+            with self.subTest(rota=rota):
+                self.assertEqual(cliente.get(rota).status_code, 404)
 
     def test_quatro_paginas_de_conteudo_sao_distintas(self) -> None:
         titulos = set()

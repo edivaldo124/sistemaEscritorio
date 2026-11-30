@@ -21,9 +21,6 @@ from backend.config import (
     get_database_url,
 )
 
-INSTANCE_DIR = BASE_DIR / "instance"
-INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
-
 DATABASE_URL = os.environ.get("DATABASE_URL") or get_database_url()
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").strip().lower() == "true"
 ESCRITORIO_FUSO = os.environ.get("ESCRITORIO_FUSO", "America/Recife")
@@ -38,7 +35,6 @@ __all__ = [
     "DEFAULT_SQLITE_PATH",
     "ESCRITORIO_FUSO",
     "FIRM_DATA",
-    "INSTANCE_DIR",
     "INSTITUTIONAL_USERS_SEED",
     "SECRET_KEY",
     "get_database_url",

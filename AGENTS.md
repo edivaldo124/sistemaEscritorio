@@ -13,6 +13,7 @@ Este repositório contém o **site público** e o **sistema interno de gestão**
 
 ## Código
 - `app.py`: ponto de entrada WSGI do Gunicorn (`from servidor import app`).
+- `vercel.json` e `.python-version`: hospedagem na Vercel. O `vercel.json` usa `builds` (`@vercel/python` para `app.py`, `@vercel/static` para `static/**`) de propósito: com `"framework": "flask"`, a Vercel ainda escolhe o builder do Next por causa do `package.json` (conferido com `vercel build` em 30/11/2026). Na Vercel (`VERCEL=1`), `MODO_PUBLICO` fica ligado e o banco vai para `/tmp` mesmo sem variáveis configuradas.
 - `servidor.py`: monta a aplicação Flask (blueprints, rotas `/api/*`, comandos CLI e filtros Jinja).
 - `config.py`: configuração global (`DATABASE_URL`, SQLite `prisma/dev.db`, sessões). Dados institucionais em `backend/config.py`.
 - `comandos.py`: comandos CLI (`flask --app servidor popular-institucional`).

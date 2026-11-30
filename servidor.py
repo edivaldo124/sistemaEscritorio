@@ -84,7 +84,9 @@ def criar_aplicacao(database_url: Optional[str] = None) -> Flask:
     # MODO_PUBLICO=true (hospedagem): só o site público e os estáticos respondem.
     # O sistema interno e a API (/api/*, /login, /painel, /clientes...) ficam em 404
     # enquanto a autenticação não for corrigida (auditoria.md, pendência 6).
-    if os.environ.get("MODO_PUBLICO", "").strip().lower() == "true":
+    # Na Vercel (que define VERCEL=1) a trava vale mesmo se a variável não for configurada.
+    modo_publico_padrao = "true" if os.environ.get("VERCEL") else ""
+    if os.environ.get("MODO_PUBLICO", modo_publico_padrao).strip().lower() == "true":
 
         @app.before_request
         def somente_site_publico() -> None:
