@@ -33,12 +33,12 @@
 |---|---|---|
 | Abertura (tela de carregamento, só na primeira página da aba) | Melo Fernandes & Vasconcelos · Sousa, Paraíba · 2015 · Rua Lafaiete Píres Ferreira, 35 · Centro · Sousa/PB · logotipo dourado | SO; GM |
 | Trilho, ato 1: título | Melo Fernandes & Vasconcelos | SO |
-| Trilho, ato 1: subtítulo | Advocacia em Sousa, Paraíba, desde 2015. | SO (instalado em 2015 em Sousa) |
+| Trilho, ato 1: subtítulo | Advocacia próxima para empresas e pessoas de Sousa e região, desde 2015. (A2: era "Advocacia em Sousa, Paraíba, desde 2015."; motivo em [conteudo-a2.md](conteudo-a2.md)) | SO (instalado em 2015 em Sousa; atende empresas e pessoas físicas) |
 | Trilho, ato 1: CTAs | **Falar pelo WhatsApp** (abre o WhatsApp) · **Conhecer o escritório** (vai a O escritório) | Projeto |
 | Trilho: vídeo | O letreiro da fachada ao anoitecer, numa aproximação lenta até o monograma dourado. O vídeo não toca sozinho: avança e volta com a rolagem, sem som. | Gerado com IA a partir da foto da fachada do SO (`estrutura.png`); prompts em `docs/midia-ia/prompts.md` |
-| Trilho, ato 2: manchete 1 | Rótulo **Atuação** · título **Para empresas e para pessoas.** · Assessoria jurídica a empresas em diferentes estágios do negócio e atendimento a pessoas físicas, do consultivo ao contencioso. | SO (mesmas frases de "Empresas" e "Pessoas") |
-| Trilho, ato 2: manchete 2 | Rótulo **Onde estamos** · título **No centro de Sousa.** · Rua Lafaiete Píres Ferreira, 35, Centro. Atendimento por telefone e presencial de segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | SO; GM confirma endereço e abertura |
-| Trilho, ato 2: manchete 3 | Rótulo **Contato** · título **Fale com o escritório.** · WhatsApp, telefone, e-mail ou uma visita ao escritório, no horário de atendimento. | Projeto; os canais são os do SO |
+| Trilho, ato 2: manchete 1 | Rótulo **Empresas** · título **Para cada fase do seu negócio.** · Assessoria jurídica contínua ou pontual, do contrato ao contencioso, para empresas de Sousa e região. | SO ("empresas em diferentes estágios do negócio", consultivo e contencioso); público-alvo do [briefing.md](briefing.md) |
+| Trilho, ato 2: manchete 2 | Rótulo **Pessoas** · título **Um caminho para o seu caso.** · Trabalho, consumo, família, saúde ou previdência: o escritório orienta e, quando preciso, atua na Justiça. | SO (áreas Trabalhista, Consumidor, Família, Saúde e Previdenciário; "do consultivo ao contencioso") |
+| Trilho, ato 2: manchete 3 | Rótulo **Atendimento** · título **Perto de você, em Sousa.** · Rua Lafaiete Píres Ferreira, 35, Centro. Presencial ou por telefone, de segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | SO; GM confirma endereço e abertura |
 | Trilho, ato 2: CTA | Seta em círculo **Falar pelo WhatsApp** | Projeto |
 | Trilho: medidor | Role para conhecer o escritório (00 a 100) | Projeto |
 | História em uma frase | Bárbara e Higor construíram a parceria desde o ensino médio e a levaram para a advocacia. Em 2015, escolheram Sousa como sede do escritório. · Resumo da história contada no site oficial do escritório. | SO (seção "nossa história") |
@@ -51,7 +51,8 @@
 | Onde estamos | Título **Endereço e horário** (era "No centro de Sousa", que repetia a manchete 2 do trilho) · Rua Lafaiete Píres Ferreira, nº 35, Centro — Sousa/PB, CEP 58800-510. · Atendimento por telefone e presencial: segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | SO; GM |
 | Onde estamos: CTAs | **Ver no mapa** (Google Maps) · **Todos os contatos** (vai a Contato) | Projeto |
 | Onde estamos: foto | Fachada do escritório, com o letreiro dourado sobre mármore escuro | SO (`estrutura.png`, recortada) |
-| Chamada final | **Fale com a MFV.** (era "Fale com o escritório.", que repetia a manchete 3 do trilho) · CTAs **Falar pelo WhatsApp** e **Solicitar consulta** (vai ao formulário de Contato) | Projeto |
+| Chamada final | **Fale com a MFV.** (era "Fale com o escritório.", que repetia a manchete 3 do trilho) · Conte o seu caso. A conversa pode começar agora, pelo WhatsApp. · CTAs **Falar pelo WhatsApp** e **Solicitar consulta** (vai ao formulário de Contato) | Projeto |
+| Chamada final: foto de fundo (ilustrativa) | A ponta da mesa da sala de reuniões pronta para a consulta: pasta de couro, caneta, copo d'água e a cadeira virada para quem chega. Sem pessoas e sem texto. | Gerada com IA a partir da sala de reuniões real (prompt H em [imagens-a2.md](imagens-a2.md)) |
 
 ## 2. Áreas de atuação (`/areas-de-atuacao`)
 
@@ -83,7 +84,7 @@ Os **nomes** das oito áreas são os que o SO destaca. As **definições** foram
 | Seção | Texto no site | Fonte |
 |---|---|---|
 | Rótulo e título | O escritório · **Um escritório de Sousa, desde 2015** | SO |
-| Topo: foto (ilustrativa) | O monograma dourado no mármore preto da fachada, de perto | Gerada com IA a partir da foto da fachada do SO (é o quadro final do vídeo da Home) |
+| Topo: foto (ilustrativa) | O lustre de anéis dourados da sala de reuniões, contra a parede de madeira | Gerada com IA a partir da sala de reuniões real (prompt I em [imagens-a2.md](imagens-a2.md)). Até 30/11 era o quadro final do vídeo; o guia da A2 pede imagem própria por página |
 | Subtítulo | Há 11 anos, a MFV Advocacia atende empresas e pessoas físicas na Paraíba. | SO; cálculo |
 | História | Título **A história do escritório** · O escritório foi fundado por Bárbara de Melo Fernandes e Higor Vasconcelos de Almeida, sócios desde a origem. A parceria dos dois vem do ensino médio e se consolidou na advocacia. · A sede fica em Sousa desde 2015. A principal frente é a assessoria a empresas, em diferentes estágios do negócio. Pessoas físicas também são atendidas, tanto na orientação quanto nas ações judiciais. | SO |
 | História: foto | Retrato de duas pessoas da equipe diante de uma parede de mármore iluminada. Legenda: Foto da seção de história do site oficial do escritório. | SO (`DSC_9192.jpg`) |
@@ -184,7 +185,8 @@ O vídeo da Home e as fotos do topo de Áreas de atuação, O escritório, Artig
 | Mídia | Parte de | O que vem da foto e o que a IA fez |
 |---|---|---|
 | Vídeo da Home (`static/video/`) e o pôster | Foto da fachada (`estrutura.png`) | Letreiro, mármore e monograma vêm da foto. A IA gerou o quadro inicial e o final a partir dela e fez a aproximação entre os dois. |
-| Topo de O escritório | Foto da fachada | Close do monograma gerado a partir da foto. É o quadro final do vídeo. |
+| Topo de O escritório (01/12/2026) | Sala de reuniões sem as pessoas (a mesma do topo de Contato) | O lustre de três anéis é o da foto; a IA fez o close e o enquadramento. |
+| Chamada final da Home (01/12/2026) | Sala de reuniões sem as pessoas | Mesa, cadeiras, parede e lustre são os da sala; pasta, caneta e copo foram postos pela IA. |
 | Topo de Contato | Foto da equipe (`EquipeDesktop.png`) | A sala é a da foto. A IA tirou as quatro pessoas e completou o que estava atrás delas. O nome na TV foi recolocado da foto original. |
 | Topos de Áreas de atuação e de Artigos | Nenhuma foto | Natureza-morta ilustrativa (pastas, livros), sem texto legível. |
 | Prévia do link compartilhado (`static/img/compartilhar-mfv.jpg`, Open Graph) | Pôster do vídeo da Home | Recorte 1200×630 do primeiro quadro do vídeo. As letras do letreiro foram conferidas com zoom (ciclo 9). |

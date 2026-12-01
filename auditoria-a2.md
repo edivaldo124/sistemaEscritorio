@@ -1,0 +1,87 @@
+# Auditoria da A2 — MFV Advocacia
+
+> **Etapa 6 do guia da A2.** Registra os testes, os problemas encontrados, os prompts de correção, os ajustes e o resultado dos novos testes, no ciclo **OBSERVAR → IDENTIFICAR → CORRIGIR → TESTAR → DECIDIR**. A auditoria da A1 continua no [auditoria.md](auditoria.md). Os ciclos 8 e 9 de lá já foram trabalho da A2 e estão resumidos aqui como ciclos 1 e 2.
+
+## Como foi testado
+
+- **Testes automáticos do projeto:** `python -m unittest discover -s backend/tests -t .`. Cobrem rotas, links internos, arquivos estáticos, ausência de estilo e script inline (a CSP bloqueia), e a coerência entre as páginas e os `.md` (todo título, botão e rótulo das páginas tem de estar no [conteudo.md](conteudo.md)).
+- **Navegador de verdade:** Chromium controlado pelo Playwright, nas 7 páginas públicas, em computador (1440 × 900) e celular (390 × 844, toque, tela 2x). Em cada página: erros de console e respostas 4xx/5xx, rolagem lateral, imagens quebradas, número de `h1` e todos os links internos. Na Home, a rolagem é levada a frações do trilho para ler o tempo do vídeo.
+- **Contraste sobre imagem:** o texto é escondido, o fundo é fotografado e conta o pixel no percentil 95 de luminância (o pior ponto atrás do texto). O mínimo é 4,5:1 para texto comum e 3:1 para títulos, em 1440, 390 e 360 px.
+- **Olho humano:** capturas de cada página no topo e no fim, nas duas larguras, conferidas uma a uma.
+
+## Ciclo 1 (29–30/11) — Mídia gerada com IA e parallax
+
+- **OBSERVAR:** o site só tinha as fotos copiadas do site oficial, e o topo das páginas internas não tinha imagem.
+- **IDENTIFICAR:** faltavam a hero em vídeo controlada pela rolagem e as imagens geradas com IA pedidas pela A2.
+- **CORRIGIR (prompt):** "Meu professor quer que implemente isso no meu projeto: use o Google Flow, use o ChatGPT para gerar os prompts e gere também imagens, com tudo o que tem nos slides, para melhorar mais ainda." Os quadros, o vídeo e as imagens de Áreas, Artigos e Contato estão em [imagens-a2.md](imagens-a2.md) e [video-a2.md](video-a2.md).
+- **TESTAR:** o vídeo segue a rolagem e volta ao subir; o celular recebe a versão em pé; zero erros de console.
+- **Problemas achados no teste e corrigidos:**
+  - A primeira tentativa usou o objeto do exemplo da aula (uma caneta). O assunto passou a ser a fachada do escritório.
+  - No celular o painel cortava o monograma no fim do vídeo. Entrou o vídeo em pé e um enquadramento que acompanha a rolagem.
+  - O Flow escreveu letras erradas no mockup ("Felar", "Conhacer") e embaralhou o nome do escritório na TV da sala. As letras foram trocadas pelas da própria imagem ou da foto original.
+- **DECIDIR:** mantido.
+
+## Ciclo 2 (30/11) — Regras de negócio, celular e contraste
+
+- **OBSERVAR / IDENTIFICAR:** com o vídeo e as fotos, alguns textos no celular caíram a 2,5:1 e 2,9:1. O WhatsApp ficava escondido no menu do celular, e os números da Home contavam a partir de zero (mostravam valores que o escritório nunca informou).
+- **CORRIGIR (prompt):** "use minhas skills de front pra refinar o projeto olhe as regras de negocios".
+- **TESTAR:** das 10 medidas de contraste que falhavam, nenhuma falha depois. O WhatsApp ficou no cabeçalho do celular, e os números aparecem parados no valor final.
+- **DECIDIR:** mantido. Detalhes no ciclo 9 do [auditoria.md](auditoria.md).
+
+## Ciclo 3 (01/12) — Conferência contra o guia da A2
+
+- **OBSERVAR:** leitura do guia da A2 item a item, contra o repositório. Prompt: "não mexa em nada, só olhe se tem tudo isso".
+- **IDENTIFICAR:**
+  1. Os seis documentos `*-a2.md` não existiam.
+  2. Início e O escritório não tinham imagem própria. O topo de O escritório era o quadro final do vídeo, e o guia diz que os quadros não substituem as imagens das páginas.
+  3. Os quadros do vídeo não estavam salvos como arquivos (`frame-inicial` e `frame-final`).
+  4. O texto da Home descrevia características ("Advocacia em Sousa, Paraíba", "Para empresas e para pessoas", "No centro de Sousa") em vez de benefícios.
+- **CORRIGIR (prompt):** "faça o restante", depois "não precisa criar outro repositório no git e no render".
+  1. Duas imagens novas no Google Flow, a partir da sala de reuniões real: a mesa pronta para a consulta, na chamada final da Home, e o lustre de anéis dourados, no topo de O escritório. Prompts H e I em [imagens-a2.md](imagens-a2.md).
+  2. Os quadros A e B foram baixados do Flow em 2K e salvos como `static/img/frame-inicial.jpg` e `frame-final.jpg`.
+  3. O subtítulo da hero, as três manchetes do trilho e a chamada final foram reescritos com foco em benefício. O antes e depois está em [conteudo-a2.md](conteudo-a2.md).
+  4. Os seis documentos da A2 e o `entrega-a2.md` foram escritos.
+- **TESTAR:**
+  - Testes do projeto: passaram.
+  - Navegador, 7 páginas × 2 larguras: nenhum erro de console, nenhuma resposta 4xx/5xx, nenhuma rolagem lateral, nenhuma imagem quebrada, um `h1` por página e os 10 links internos respondendo.
+  - Vídeo nos dois sentidos, no computador: 0 → 1,83 → 3,90 → 5,86 → 7,78 s ao descer e 7,78 → 5,89 → 3,92 → 1,96 → 0,05 s ao subir. No celular, o mesmo padrão. A tabela completa está em [video-a2.md](video-a2.md).
+- **DECIDIR:** seguir para o ciclo 4 com o problema achado nas capturas.
+
+## Ciclo 4 (01/12) — Manchete quebrada em três linhas
+
+- **OBSERVAR:** na captura do computador, com o trilho a 50%, a manchete nova "Um caminho claro / para o seu caso." aparecia em três linhas: "Um caminho / claro / para o seu caso.". A palavra "claro" ficava sozinha numa linha.
+- **IDENTIFICAR:** o título das manchetes tem `max-width: 12ch`, o que cabe cerca de 15 letras finas por linha. "Um caminho claro" (16) e "no centro de Sousa." (19) passam disso.
+- **CORRIGIR:** "Um caminho / para o seu caso." e "Perto de você, / em Sousa.". O "Centro" voltou para o texto de apoio, junto do endereço.
+- **TESTAR:**
+  - As três manchetes ficam em 2 linhas em 1440, 390 e 360 px (altura do título dividida pela altura da linha).
+  - O contraste da chamada final sobre a foto nova está acima do mínimo em todas as medidas:
+
+| Largura | Título "Fale com a MFV." (mín. 3:1) | Texto de apoio (mín. 4,5:1) | Botão em contorno (mín. 4,5:1) |
+|---|---|---|---|
+| 1440 px | 13,7:1 | 9,4:1 | 9,0:1 |
+| 390 px | 12,9:1 | 8,6:1 | 7,6:1 |
+| 360 px | 12,8:1 | 8,6:1 | 7,7:1 |
+
+- **DECIDIR:** mantido.
+
+## Checklist do guia (etapa 6)
+
+| O que verificar | Resultado |
+|---|---|
+| Navegação | Menu, links, CTAs e botões funcionam nas 7 páginas. Os 10 links internos respondem, e os externos (WhatsApp, mapa, redes, site oficial) abrem em outra aba. |
+| Conteúdo | Textos revistos em todas as páginas. A Home foi reescrita com foco em benefício ([conteudo-a2.md](conteudo-a2.md)). Nenhum fato inventado, nenhuma promessa de resultado. |
+| Coerência visual | Mesma paleta, fontes, botões e tratamento de imagem em todas as páginas ([design-system-a2.md](design-system-a2.md)). |
+| Imagens e vídeo | Nenhuma imagem quebrada. Cada página tem a sua imagem gerada com IA, e o vídeo carrega nas duas orientações. |
+| Hero e parallax | A rolagem controla o vídeo nos dois sentidos (ciclo 3). |
+| Responsividade | Nenhuma rolagem lateral em 1440 e 390 px. As manchetes ficam em 2 linhas até 360 px, e o contraste está acima do mínimo. |
+| Bugs e acabamento | Nenhum erro de console. A manchete em três linhas foi corrigida (ciclo 4). |
+
+## Pendências
+
+1. **MP4 original do Flow:** o vídeo do site é o do Flow recodificado para a busca nos dois sentidos. O arquivo baixado sem recodificação ainda falta no repositório ([video-a2.md](video-a2.md)).
+2. **Design System do professor:** falta indicar quais dos arquivos `design_system1.html` a `design_system6.html` foram usados ([design-system-a2.md](design-system-a2.md)).
+3. **Da A1, ainda abertas:** a autorização do escritório para as imagens e a confirmação do telefone ([auditoria.md](auditoria.md), seção 5).
+
+## Conclusão
+
+**[Preenchido depois da publicação: ciclo 5.]**

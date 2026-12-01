@@ -22,7 +22,7 @@
                 <span class="palco__linha"><span>Melo Fernandes</span></span>
                 <span class="palco__linha"><span>&amp; Vasconcelos</span></span>
             </h1>
-            <p class="palco__sub">Advocacia em Sousa, Paraíba, desde {{ escritorio.fundacao }}.</p>
+            <p class="palco__sub">Advocacia próxima para empresas e pessoas de Sousa e região, desde {{ escritorio.fundacao }}.</p>
             <div class="acoes-linha palco__acoes">
                 <a class="botao botao--primario" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
                 <a class="botao" href="{{ url_for('publico.escritorio') }}">Conhecer o escritório</a>
@@ -146,11 +146,17 @@
     </div>
 </section>
 
-<section class="secao escuro" aria-labelledby="chamada-final">
+<section class="secao secao--com-foto escuro" aria-labelledby="chamada-final">
+    {#- Mesa da sala de reuniões pronta para a consulta, gerada com IA a partir da foto real da sala: só ilustrativa. -#}
+    <picture class="secao__foto" aria-hidden="true">
+        <source media="(max-width: 880px)" srcset="{{ url_for('static', filename='img/inicio-consulta-800.webp') }}">
+        <img src="{{ url_for('static', filename='img/inicio-consulta.webp') }}" alt="" width="1376" height="768" loading="lazy" decoding="async">
+    </picture>
     <div class="contentor">
         <div class="encerramento">
             <div class="encerramento__monograma monograma" aria-hidden="true"></div>
             <h2 class="encerramento__titulo" id="chamada-final">Fale com a MFV.</h2>
+            <p class="palco__sub">Conte o seu caso. A conversa pode começar agora, pelo WhatsApp.</p>
             <div class="acoes-linha">
                 <a class="botao botao--primario" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
                 <a class="botao" href="{{ url_for('publico.contato') }}#consulta">Solicitar consulta</a>

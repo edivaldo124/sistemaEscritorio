@@ -830,6 +830,39 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
     padding-top: 0;
 }
 
+/* Seção com foto de fundo (gerada com IA a partir das fotos reais, ilustrativa). O véu mais forte no centro
+   mantém o título e os botões centralizados acima de 4,5:1. */
+.secao--com-foto {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.secao__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.secao__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+}
+
+.secao__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(var(--obsidiana-rgb), 0.84) 0%, rgba(var(--obsidiana-rgb), 0.62) 70%),
+        linear-gradient(to bottom, var(--obsidiana) 0%, transparent 22%, transparent 78%, var(--obsidiana) 100%);
+}
+
+.secao--com-foto .encerramento__monograma {
+    display: none;
+}
+
 .cabeca-secao {
     max-width: 46rem;
     margin-bottom: var(--espaco-48);

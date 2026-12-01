@@ -76,25 +76,28 @@ AREAS_DE_ATUACAO: List[Dict[str, str]] = [
 # conferidas em conteudo.md (atuação, endereço e horário do site oficial; canais de contato).
 MANCHETES_INICIO: List[Dict[str, object]] = [
     {
-        "rotulo": "Atuação",
-        "linhas": ["Para empresas", "e para pessoas."],
+        "rotulo": "Empresas",
+        "linhas": ["Para cada fase", "do seu negócio."],
         "detalhe": (
-            "Assessoria jurídica a empresas em diferentes estágios do negócio e atendimento "
-            "a pessoas físicas, do consultivo ao contencioso."
+            "Assessoria jurídica contínua ou pontual, do contrato ao contencioso, "
+            "para empresas de Sousa e região."
         ),
     },
     {
-        "rotulo": "Onde estamos",
-        "linhas": ["No centro", "de Sousa."],
+        "rotulo": "Pessoas",
+        "linhas": ["Um caminho", "para o seu caso."],
         "detalhe": (
-            "Rua Lafaiete Píres Ferreira, 35, Centro. Atendimento por telefone e presencial de "
-            "segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00."
+            "Trabalho, consumo, família, saúde ou previdência: o escritório orienta e, "
+            "quando preciso, atua na Justiça."
         ),
     },
     {
-        "rotulo": "Contato",
-        "linhas": ["Fale com", "o escritório."],
-        "detalhe": "WhatsApp, telefone, e-mail ou uma visita ao escritório, no horário de atendimento.",
+        "rotulo": "Atendimento",
+        "linhas": ["Perto de você,", "em Sousa."],
+        "detalhe": (
+            "Rua Lafaiete Píres Ferreira, 35, Centro. Presencial ou por telefone, de segunda a sexta-feira, "
+            "das 07h30 às 12h00 e das 13h30 às 18h00."
+        ),
     },
 ]
 
