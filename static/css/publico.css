@@ -111,9 +111,14 @@
     color: var(--obsidiana);
 }
 
+/* O WhatsApp de fora do menu só aparece no celular (@media abaixo) */
+.cabecalho__cta.cabecalho__cta--movel {
+    display: none;
+}
+
 .cabecalho__menu {
     display: none;
-    min-height: 40px;
+    min-height: 44px;
     padding: 8px 18px;
     border: 1px solid var(--linha-escura);
     border-radius: var(--raio-botao);
@@ -126,12 +131,24 @@
 @media (max-width: 880px) {
     .cabecalho__faixa {
         flex-wrap: wrap;
+        gap: var(--espaco-12);
         padding-block: 10px;
     }
 
     .js .cabecalho__menu {
         display: inline-flex;
         align-items: center;
+    }
+
+    /* Ação principal a um toque (briefing.md): o WhatsApp sai do menu e fica ao lado do botão Menu */
+    .js .cabecalho__cta.cabecalho__cta--movel {
+        display: inline-flex;
+        margin-left: auto;
+        min-height: 44px;
+    }
+
+    .js .cabecalho__nav .cabecalho__cta {
+        display: none;
     }
 
     .js .cabecalho__nav {
@@ -161,6 +178,33 @@
     .js .cabecalho__nav.aberto .cabecalho__cta {
         margin-top: var(--espaco-16);
         min-height: 44px;
+    }
+}
+
+/* Celular estreito (360-400 px): logotipo e botões um pouco menores para a faixa caber numa linha */
+@media (max-width: 400px) {
+    .cabecalho__faixa {
+        gap: var(--espaco-10);
+    }
+
+    .cabecalho__marca img {
+        height: 28px;
+    }
+
+    .cabecalho__cta.botao,
+    .cabecalho__menu {
+        padding-inline: 13px;
+    }
+}
+
+/* Abaixo de 340 px não cabem os dois botões: o WhatsApp volta para dentro do menu */
+@media (max-width: 340px) {
+    .js .cabecalho__cta.cabecalho__cta--movel {
+        display: none;
+    }
+
+    .js .cabecalho__nav .cabecalho__cta {
+        display: inline-flex;
     }
 }
 
@@ -460,8 +504,9 @@
     opacity: 1;
 }
 
+/* Ouro claro: sobre o monograma dourado do vídeo o --ouro-2 ficava em 2,9:1 no celular (ciclo 9 da auditoria) */
 .manchete__rotulo {
-    color: var(--ouro-2);
+    color: var(--ouro-3);
 }
 
 .manchete__titulo {
@@ -595,13 +640,14 @@
     background: rgba(var(--luz-rgb), 0.3);
 }
 
+/* Enche com transform a partir do --p que site.js já escreve: nada de layout a cada quadro da rolagem */
 .medidor__linha > span {
     position: absolute;
-    inset: auto 0 0 0;
+    inset: 0;
     display: block;
-    height: 4%;
     background: var(--ouro-2);
-    transition: height 120ms linear;
+    transform: scaleY(max(0.04, var(--p)));
+    transform-origin: 50% 100%;
 }
 
 .medidor__valor {
@@ -706,8 +752,8 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
     text-align: left;
 }
 
-/* Foto de fundo das páginas internas (natureza-morta gerada com IA, ilustrativa). Os objetos ficam no terço
-   direito; o véu escurece o lado esquerdo, onde ficam o rótulo, o título e o texto. */
+/* Foto de fundo das páginas internas (gerada ou editada com IA a partir das fotos reais do escritório, ilustrativa).
+   O véu escurece o lado esquerdo, onde ficam o rótulo, o título e o texto. */
 .palco__foto {
     position: absolute;
     inset: 0;
@@ -1266,6 +1312,12 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
     font-style: normal;
 }
 
+/* Sócios com a inscrição na OAB (Código de Ética e Disciplina da OAB, art. 44) */
+.rodape .rodape__socios {
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-12);
+}
+
 .rodape__legal {
     display: grid;
     gap: var(--espaco-8);
@@ -1313,6 +1365,37 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
 
     .filme__video {
         object-position: 50% calc(42% - 34% * var(--p));
+    }
+
+    /* No celular as manchetes ocupam a metade de baixo da tela: o véu escurece mais alto que no desktop.
+       Medido no pior pixel atrás do rótulo, do título e do detalhe (ciclo 9 da auditoria). */
+    .filme__veu {
+        background: linear-gradient(to top, rgba(var(--obsidiana-rgb), 0.94) 0%, rgba(var(--obsidiana-rgb), 0.8) 38%,
+                rgba(var(--obsidiana-rgb), 0.5) 58%, rgba(var(--obsidiana-rgb), 0.12) 80%, transparent 100%),
+            linear-gradient(to bottom, rgba(var(--obsidiana-rgb), 0.85) 0%, transparent 22%),
+            rgba(var(--obsidiana-rgb), var(--veu-filme));
+    }
+
+    /* Topo das páginas internas: no celular o texto ocupa a largura toda e, sobre a foto, caía a 2,5:1
+       (Artigos). A foto sai de trás do texto e vira uma faixa acima dele, inteira; o texto fica no palco escuro. */
+    .palco--com-foto .palco__foto {
+        position: relative;
+        display: block;
+        height: min(56vw, 360px);
+        overflow: hidden;
+    }
+
+    .palco--com-foto .palco__foto img {
+        transform: none;
+    }
+
+    .palco--com-foto .palco__foto::after {
+        background: linear-gradient(to top, var(--obsidiana) 0%, rgba(var(--obsidiana-rgb), 0) 42%),
+            linear-gradient(to bottom, rgba(var(--obsidiana-rgb), 0.45) 0%, transparent 28%);
+    }
+
+    .palco--com-foto .palco__cena {
+        padding-top: var(--espaco-16);
     }
 
     .ato--filme {
@@ -1403,6 +1486,28 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
 
     .indice__rodape .botao {
         width: 100%;
+    }
+}
+
+/* Toque: links do rodapé, dos canais de contato e "Ler no site oficial" com área de toque de cerca de 40 px
+   (tinham 17 a 20 px de altura). O padding vertical dos links em linha aumenta a área sem mudar o layout. */
+@media (max-width: 880px), (pointer: coarse) {
+    .rodape ul {
+        gap: 0;
+    }
+
+    .rodape li a {
+        display: inline-block;
+        padding-block: var(--espaco-10);
+    }
+
+    .canal dd a {
+        padding-block: var(--espaco-10);
+    }
+
+    .link-seta {
+        padding-block: var(--espaco-10);
+        margin-block: calc(-1 * var(--espaco-10));
     }
 }
 

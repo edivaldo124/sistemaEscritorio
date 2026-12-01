@@ -82,13 +82,15 @@
 
 <section class="secao secao--sem-topo escuro" aria-label="O escritório em números">
     <div class="contentor">
+        {#- Os números aparecem já no valor final, sem contagem: durante uma contagem a página mostraria valores
+            que o escritório nunca informou (a regra de integridade do briefing vale para cada quadro). -#}
         <div class="numeros">
             <div class="numero">
-                <p class="numero__valor" data-contar="{{ anos_atuacao }}">{{ anos_atuacao }}</p>
+                <p class="numero__valor">{{ anos_atuacao }}</p>
                 <p class="numero__rotulo">anos de atuação em Sousa, contados desde {{ escritorio.fundacao }}</p>
             </div>
             <div class="numero">
-                <p class="numero__valor" data-contar="{{ mais_de_n_areas }}" data-sufixo="+">{{ mais_de_n_areas }}+</p>
+                <p class="numero__valor">{{ mais_de_n_areas }}+</p>
                 <p class="numero__rotulo">áreas do Direito, segundo informa o escritório</p>
             </div>
             <div class="numero">
@@ -127,7 +129,7 @@
     <div class="contentor">
         <div class="duas-colunas">
             <div class="duas-colunas__texto">
-                <h2 id="onde">No centro de Sousa</h2>
+                <h2 id="onde">Endereço e horário</h2>
                 <p>{{ escritorio.endereco.completo }}.</p>
                 <p>Atendimento por telefone e presencial: {{ escritorio.contatos.horarioAtendimento | lower }}.</p>
                 <div class="acoes-linha">
@@ -148,7 +150,7 @@
     <div class="contentor">
         <div class="encerramento">
             <div class="encerramento__monograma monograma" aria-hidden="true"></div>
-            <h2 class="encerramento__titulo" id="chamada-final">Fale com o escritório.</h2>
+            <h2 class="encerramento__titulo" id="chamada-final">Fale com a MFV.</h2>
             <div class="acoes-linha">
                 <a class="botao botao--primario" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
                 <a class="botao" href="{{ url_for('publico.contato') }}#consulta">Solicitar consulta</a>

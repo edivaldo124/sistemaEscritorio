@@ -2,13 +2,11 @@
 {% block titulo %}Áreas de atuação — MFV Advocacia | Sousa, Paraíba{% endblock %}
 {% block descricao %}As áreas do Direito em destaque no site da MFV Advocacia: empresarial, trabalhista, consumidor, saúde, administrativo, civil, família e sucessões e previdenciário.{% endblock %}
 {% block conteudo %}
+{% from "components/palco_foto.html" import palco_foto %}
 <section class="palco palco--pagina palco--com-foto escuro" data-palco aria-labelledby="titulo-pagina">
     <div class="palco__fundo" aria-hidden="true"></div>
     {#- Natureza-morta gerada com IA (Google Flow, Nano Banana Pro), só ilustrativa: o alt vazio a deixa fora do leitor de tela. -#}
-    <picture class="palco__foto" aria-hidden="true">
-        <source media="(max-width: 880px)" srcset="{{ url_for('static', filename='img/pagina-areas-800.webp') }}">
-        <img src="{{ url_for('static', filename='img/pagina-areas.webp') }}" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
-    </picture>
+    {{ palco_foto('pagina-areas') }}
     <div class="contentor">
         <div class="palco__cena" data-cena>
             <div class="palco__monograma monograma" aria-hidden="true"></div>

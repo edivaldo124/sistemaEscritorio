@@ -2,8 +2,11 @@
 {% block titulo %}O escritório — MFV Advocacia | Sousa, Paraíba{% endblock %}
 {% block descricao %}A história da MFV Advocacia, fundada por Bárbara de Melo Fernandes e Higor Vasconcelos de Almeida e instalada em Sousa, Paraíba, em {{ escritorio.fundacao }}.{% endblock %}
 {% block conteudo %}
-<section class="palco palco--pagina escuro" data-palco aria-labelledby="titulo-pagina">
+{% from "components/palco_foto.html" import palco_foto %}
+<section class="palco palco--pagina palco--com-foto escuro" data-palco aria-labelledby="titulo-pagina">
     <div class="palco__fundo" aria-hidden="true"></div>
+    {#- Monograma dourado no mármore preto, gerado com IA a partir da foto real da fachada: só ilustrativo. -#}
+    {{ palco_foto('pagina-escritorio') }}
     <div class="contentor">
         <div class="palco__cena" data-cena>
             <div class="palco__monograma monograma" aria-hidden="true"></div>

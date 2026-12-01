@@ -27,8 +27,12 @@ publico_bp = Blueprint("publico", __name__)
 
 @publico_bp.app_context_processor
 def injetar_navegacao_publica() -> Dict[str, Any]:
-    """Disponível também nas páginas de erro e de acesso, que são renderizadas fora deste blueprint."""
-    return {"navegacao_publica": NAVEGACAO_PUBLICA}
+    """Disponível também nas páginas de erro e de acesso, que são renderizadas fora deste blueprint.
+
+    Os sócios vão ao rodapé de todas as páginas: o Código de Ética e Disciplina da OAB (art. 44) pede o nome e
+    o número de inscrição na OAB na publicidade do advogado.
+    """
+    return {"navegacao_publica": NAVEGACAO_PUBLICA, "socios_publicos": SOCIOS_PUBLICOS}
 
 
 @publico_bp.get("/")

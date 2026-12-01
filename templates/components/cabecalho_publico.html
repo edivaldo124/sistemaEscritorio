@@ -1,10 +1,14 @@
 {#- Cabeçalho do site público: barra escura translúcida (blur), como no Apple Design.
-    A classe "cabecalho--rolado" é aplicada por static/js/site.js depois que a página rola. -#}
+    A classe "cabecalho--rolado" é aplicada por static/js/site.js depois que a página rola.
+    O WhatsApp é a ação principal do site (briefing.md) e quem chega pelo celular não deve abrir o menu para achá-lo:
+    abaixo de 880 px o botão "--movel" fica ao lado do Menu e o de dentro do menu some (publico.css). Os dois ficam
+    no HTML para a ordem do teclado seguir a da tela nos dois tamanhos. -#}
 <header class="cabecalho escuro" data-cabecalho>
     <div class="contentor cabecalho__faixa">
         <a class="cabecalho__marca" href="{{ url_for('publico.inicio') }}" aria-label="MFV Advocacia — página inicial">
             <img src="{{ url_for('static', filename='img/logo-mfv-claro.webp') }}" alt="MFV Advocacia" width="158" height="34">
         </a>
+        <a class="botao cabecalho__cta cabecalho__cta--movel" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp (abre em outra aba)">WhatsApp</a>
         <button class="cabecalho__menu" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao>Menu</button>
         <nav class="cabecalho__nav" id="menu-principal" aria-label="Principal" data-menu>
             {% for endpoint, rotulo in navegacao_publica %}

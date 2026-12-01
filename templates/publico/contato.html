@@ -2,9 +2,13 @@
 {% block titulo %}Contato — MFV Advocacia | Sousa, Paraíba{% endblock %}
 {% block descricao %}Fale com a MFV Advocacia: WhatsApp, telefone, e-mail, endereço e horário de atendimento em Sousa, Paraíba.{% endblock %}
 {% block conteudo %}
+{% from "components/palco_foto.html" import palco_foto %}
 {%- set telefone_link = escritorio.contatos.telefonePrincipal | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') -%}
-<section class="palco palco--pagina escuro" data-palco aria-labelledby="titulo-pagina">
+<section class="palco palco--pagina palco--com-foto escuro" data-palco aria-labelledby="titulo-pagina">
     <div class="palco__fundo" aria-hidden="true"></div>
+    {#- A sala de reuniões do escritório sem as pessoas, editada com IA a partir da foto real da equipe;
+        o nome na TV foi recolocado da foto original. Só ilustrativa. -#}
+    {{ palco_foto('pagina-contato') }}
     <div class="contentor">
         <div class="palco__cena" data-cena>
             <div class="palco__monograma monograma" aria-hidden="true"></div>

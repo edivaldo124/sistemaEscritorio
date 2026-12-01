@@ -78,4 +78,4 @@ Rodapé (todas as páginas): logo e razão social, páginas, contato e horário,
 | Áreas | Contato | botão no fim da página |
 | Escritório | Site oficial (blog, MFV Cast, eventos), MZA, Contato | links da página |
 
-No celular, o menu do cabeçalho abre por um botão "Menu" e fecha com "Fechar" ou com a tecla Esc.
+No celular, o botão WhatsApp fica no cabeçalho, ao lado do botão "Menu", a um toque em todas as páginas. O menu abre por "Menu" e fecha com "Fechar" ou com a tecla Esc.

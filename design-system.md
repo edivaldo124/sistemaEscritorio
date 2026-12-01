@@ -500,3 +500,58 @@ A grade de cartões brancos da Home saiu (era o ponto mais genérico do site, co
 | Uma foto cinematográfica por página | Mantida: a mesma foto faz o painel do ato 1 e a tela cheia do ato 2 |
 | Sem degradê decorativo | Mantida: o véu é funcional (legibilidade) e os brilhos do fundo continuam os dois de 06/11 |
 | Rótulos em caixa-alta só onde carregam informação | O microtexto fica limitado às quatro peças listadas acima |
+
+## Extensão de 30/11/2026 — mídia gerada com IA: vídeo controlado pela rolagem e fotos nos topos
+
+> Acrescentada no ciclo 8 do [auditoria.md](auditoria.md), a pedido do autor, para a aula de imagens e vídeo com IA. O "filme" da Home, que na extensão de 10/11 era a foto da equipe, passa a ser um vídeo controlado pela rolagem, como nas páginas de produto da Apple. **Nada acima foi apagado.** Não há token novo: as cores continuam em `static/css/tokens.css`.
+
+### O filme da Home passa a ser vídeo
+
+| Peça | Regra |
+|---|---|
+| Vídeo (`.filme__video`) | MP4 H.264 de cerca de 8 s, 24 quadros por segundo, sem som. 1280×720, com uma versão 720×1280 para tela em pé (`<source media="(orientation: portrait)">`). Um quadro-chave a cada 4 quadros, para a busca ser rápida nos dois sentidos. |
+| Controle | O vídeo não toca sozinho. `static/js/site.js` leva o `currentTime` ao progresso do trilho e faz uma busca por vez: a próxima espera o evento `seeked`. |
+| Enquadramento | `object-fit: cover`. O `object-position` vertical acompanha o progresso (`--p`) para o monograma terminar dentro do quadro. No celular o painel do ato 1 fica mais estreito e mais alto (até 340 px de largura e 48svh de altura). |
+| Pôster | `static/img/hero-fachada-poster.webp` aparece enquanto o vídeo carrega. Sem JavaScript ou com movimento reduzido, o trilho vira uma seção comum com o pôster parado. |
+| Foto da equipe | Sai do trilho e vai para um cartão abaixo da frase da história (`.afirmacao__foto`, até 1000 px), menor que o arquivo original. |
+
+### Topo das páginas internas com foto
+
+| Peça | Regra |
+|---|---|
+| Foto (`.palco--com-foto` com `.palco__foto`) | Uma foto 16:9 por página, em WebP de 1376 px (800 px em telas de até 880 px), atrás do palco. Quando há foto, o monograma de fundo do palco some. |
+| Véu | Da esquerda para a direita, de 0,96 a 0,2 de obsidiana, e um degradê de baixo para cima. Ele é funcional: rótulo, título e texto ficam sobre a parte escura. |
+| O que a foto pode mostrar | Só o que parte das fotos reais do escritório (fachada, monograma, sala de reuniões) ou uma natureza-morta sem texto legível. Sem pessoas geradas, mãos, balança, martelo ou estátua. |
+| Acessibilidade e carga | A foto é decorativa: `alt=""` e `aria-hidden`. Leva `fetchpriority="high"` por ser a maior imagem do topo. |
+
+### Regras originais que esta extensão retoma ou mantém
+
+| Regra | Nesta extensão |
+|---|---|
+| Uma foto cinematográfica por página | Mantida: a Home tem o vídeo; Áreas, O escritório, Artigos e Contato têm uma foto cada no topo |
+| Sem degradê decorativo | Mantida: os dois véus servem à leitura do texto sobre a imagem |
+
+## Extensão de 30/11/2026 (ciclo 9) — regras de negócio aplicadas ao front
+
+> Acrescentada no ciclo 9 do [auditoria.md](auditoria.md), a pedido do autor ("use minhas skills de front pra refinar o projeto, olhe as regras de negócios"). Nenhuma cor, fonte ou token novo: a mudança é de comportamento e de leitura, a partir do [briefing.md](briefing.md), do [conteudo.md](conteudo.md) e do Código de Ética e Disciplina da OAB. **Nada acima foi apagado.**
+
+| Peça | Regra |
+|---|---|
+| Cabeçalho no celular | Até 880 px o botão **WhatsApp** fica fora do menu, ao lado do botão Menu, os dois com 44 px de altura. É a ação principal do site e quem chega pelo celular a tem a um toque em todas as páginas. O WhatsApp de dentro do menu some nessa faixa. Abaixo de 340 px os dois botões não cabem e o WhatsApp volta para o menu. A ordem do teclado segue a da tela: marca, WhatsApp, Menu. |
+| Rodapé | Mostra os dois sócios com a inscrição na OAB/PB em todas as páginas, porque o art. 44 do Código de Ética e Disciplina da OAB pede o nome e o número de inscrição na publicidade do advogado. |
+| Números da Home | Ficam no valor final, sem contagem. **Substitui** o item 5 do "Movimento 3D" de 06/11 ("Números: contam uma vez ao entrar na tela"): durante a contagem a página mostrava anos e áreas que o escritório nunca informou. |
+| Texto sobre vídeo ou foto | O contraste é medido no pior ponto atrás de cada texto: o texto é escondido, o fundo é fotografado e conta o pixel no percentil 95 de luminância. O mínimo é 4,5:1 para texto comum e 3:1 para títulos, no computador, a 390 px e a 360 px. |
+| Véu do trilho no celular | Até 880 px o véu escurece mais alto que no computador, porque as manchetes ocupam a metade de baixo da tela. O rótulo das manchetes passa a `--ouro-3`: em `--ouro-2`, sobre o monograma dourado do vídeo, caía a 2,9:1. |
+| Topo das páginas internas no celular | Até 880 px a foto sai de trás do texto e vira uma faixa acima dele, inteira, com altura de `min(56vw, 360px)`. O texto fica no palco escuro. Atrás do texto, o título de Artigos caía a 2,5:1. No computador nada muda. |
+| Medidor do trilho | A linha enche com `transform: scaleY(var(--p))`, a partir do `--p` que o `site.js` já escreve. O script não escreve mais altura a cada quadro. |
+| Toque | No celular ou com ponteiro de toque, os links do rodapé, os dos canais de contato e "Ler/Abrir no site oficial" têm cerca de 40 px de área de toque. Antes tinham 17 a 20 px. |
+| Prévia do link | Tags Open Graph em todas as páginas, com título, descrição e `static/img/compartilhar-mfv.jpg` (1200×630, recorte do pôster do vídeo), para o link compartilhado no WhatsApp mostrar a fachada. |
+
+### Regras anteriores que esta extensão substitui ou mantém
+
+| Regra | Nesta extensão |
+|---|---|
+| "Números: contam uma vez ao entrar na tela" (06/11) | Substituída: números parados no valor final |
+| Foto do topo "atrás do palco" (30/11, ciclo 8) | Mantida no computador. No celular a foto fica acima do texto |
+| Rótulo das manchetes em `--ouro-2` (10/11) | Passa a `--ouro-3`, o ouro claro do mesmo logotipo |
+| Um botão principal por tela | Mantida: o WhatsApp do cabeçalho continua em contorno |

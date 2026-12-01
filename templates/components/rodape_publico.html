@@ -5,6 +5,13 @@
                 <img src="{{ url_for('static', filename='img/logo-mfv-claro.webp') }}" alt="MFV Advocacia" width="220" height="47" loading="lazy">
                 <p>{{ escritorio.razaoSocial }}</p>
                 <p>CNPJ {{ escritorio.cnpj }}</p>
+                {#- Código de Ética e Disciplina da OAB, art. 44: a publicidade do advogado traz o nome e o número
+                    de inscrição na OAB. Os números vêm de servicos/conteudo_publico.py (SOCIOS_PUBLICOS). -#}
+                <ul class="rodape__socios" aria-label="Sócios e inscrição na OAB">
+                    {% for socio in socios_publicos %}
+                    <li>{{ socio.nome }}, {{ socio.oab }}</li>
+                    {% endfor %}
+                </ul>
             </div>
             <nav aria-label="Rodapé">
                 <h2>Páginas</h2>

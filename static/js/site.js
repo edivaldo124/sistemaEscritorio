@@ -18,7 +18,6 @@
   const video = filme ? filme.querySelector("[data-video]") : null;
   const atos = palco ? Array.from(palco.querySelectorAll("[data-ato]")) : [];
   const manchetes = palco ? Array.from(palco.querySelectorAll("[data-manchetes] .manchete")) : [];
-  const medidorFill = document.querySelector("[data-medidor-fill]");
   const medidorValor = document.querySelector("[data-medidor-valor]");
   const palavras = [];
 
@@ -203,7 +202,7 @@
       });
     }
 
-    if (medidorFill) medidorFill.style.height = `${Math.max(4, p * 100).toFixed(1)}%`;
+    // A linha do medidor enche só com CSS (scaleY de --p); aqui muda apenas o número.
     if (medidorValor) medidorValor.textContent = String(Math.round(p * 100)).padStart(2, "0");
 
     if (p !== alvoP) quadroTrilho = window.requestAnimationFrame(pintarTrilho);
@@ -343,38 +342,8 @@
     });
   }
 
-  // 9. Números: contam uma vez quando entram na tela. O valor final já está no HTML.
-  const contadores = document.querySelectorAll("[data-contar]");
-  if (contadores.length && anima && "IntersectionObserver" in window) {
-    const escrever = (el, valor) => {
-      el.textContent = Math.round(valor).toLocaleString("pt-BR") + (el.dataset.sufixo || "");
-    };
-    const animar = (el) => {
-      const alvo = Number(el.dataset.contar);
-      const duracao = 1400;
-      const inicio = performance.now();
-      const passo = (agora) => {
-        const t = Math.min((agora - inicio) / duracao, 1);
-        escrever(el, alvo * (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)));
-        if (t < 1) window.requestAnimationFrame(passo);
-      };
-      window.requestAnimationFrame(passo);
-    };
-    const observador = new IntersectionObserver(
-      (itens) => {
-        itens.forEach((item) => {
-          if (!item.isIntersecting) return;
-          observador.unobserve(item.target);
-          animar(item.target);
-        });
-      },
-      { threshold: 0.6 }
-    );
-    contadores.forEach((el) => {
-      escrever(el, 0);
-      observador.observe(el);
-    });
-  }
+  // 9. (Os números da Home contavam de zero ao entrar na tela; desde o ciclo 9 da auditoria ficam parados no valor
+  //    final: durante a contagem a página mostrava anos e áreas que o escritório nunca informou.)
 
   // 10. Formulário de contato: monta o texto e abre o WhatsApp. Nada é enviado a este site.
   //     Sem JavaScript, o formulário envia só a mensagem (campo "text") ao WhatsApp.

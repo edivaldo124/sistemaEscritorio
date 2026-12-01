@@ -2,7 +2,7 @@
 
 > **Papel deste arquivo** (roteiro, etapa 6): responde **O QUE será comunicado**.
 > Traz o texto de cada página e seção, **os CTAs** (botões e links de ação) e a origem de cada fato, na ordem das seções de [mapa-site.md](mapa-site.md).
-> Regras da atividade: nada de Lorem Ipsum e **nenhum fato inventado**. Fatos conferidos em 06/11/2026; textos da Home atualizados em 11/11/2026 para refletir o trilho cinematográfico.
+> Regras da atividade: nada de Lorem Ipsum e **nenhum fato inventado**. Fatos conferidos em 06/11/2026; textos da Home atualizados em 11/11/2026 para refletir o trilho cinematográfico. Em 30/11/2026 entraram o vídeo da Home e as fotos dos topos, gerados com IA a partir das fotos reais (seção "Mídia e direitos"). No mesmo dia, o ciclo 9 da [auditoria.md](auditoria.md) pôs os sócios com a inscrição na OAB no rodapé e trocou dois títulos da Home que repetiam as manchetes do trilho.
 > Há um teste (`backend/tests/test_roteiro_md.py`) que compara títulos, botões e rótulos das quatro páginas com este arquivo.
 
 ## Fontes
@@ -19,10 +19,11 @@
 | Elemento | Texto | CTA / destino | Fonte |
 |---|---|---|---|
 | Menu | Início · Áreas de atuação · O escritório · Artigos · Contato | Cada item leva à sua página | Projeto |
-| Botão do cabeçalho | WhatsApp | Abre o WhatsApp do escritório | SO |
+| Botão do cabeçalho | WhatsApp | Abre o WhatsApp do escritório. No celular fica ao lado do botão Menu, fora do menu | SO |
 | Botão do menu no celular | Menu / Fechar | Abre e fecha o menu | Projeto |
 | Rodapé: títulos | Páginas · Contato · Mais | | Projeto |
 | Rodapé: dados | Melo Fernandes & Vasconcelos - Advogados Associados · CNPJ 22.233.391/0001-27 · Rua Lafaiete Píres Ferreira, nº 35, Centro — Sousa/PB, CEP 58800-510 · +55 (83) 98122-9292 · contato@mfv.adv.br · segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00 | Telefone abre o WhatsApp; e-mail abre o programa de e-mail | SO; CNPJ |
+| Rodapé: sócios | Dra. Bárbara de Melo Fernandes Vasconcelos, OAB/PB 19.571 · Dr. Higor Vasconcelos de Almeida, OAB/PB 19.503 | Em todas as páginas: o Código de Ética e Disciplina da OAB (art. 44) pede o nome e o número de inscrição na OAB na publicidade do advogado | CNPJ; OAB |
 | Rodapé: links | Instagram @mfvadvogados · Facebook · Termos de uso · Privacidade · Área restrita da equipe | Redes abrem em outra aba | SO |
 | Rodapé: aviso | Projeto acadêmico de redesign, feito a partir de informações públicas. Não é o site oficial do escritório: o site oficial é mfv.adv.br. · Marca, fotos e vídeos pertencem ao escritório. Este site informa e não promete resultados, conforme o Código de Ética e Disciplina da OAB. | Link para mfv.adv.br | Projeto |
 
@@ -34,28 +35,30 @@
 | Trilho, ato 1: título | Melo Fernandes & Vasconcelos | SO |
 | Trilho, ato 1: subtítulo | Advocacia em Sousa, Paraíba, desde 2015. | SO (instalado em 2015 em Sousa) |
 | Trilho, ato 1: CTAs | **Falar pelo WhatsApp** (abre o WhatsApp) · **Conhecer o escritório** (vai a O escritório) | Projeto |
-| Trilho: foto | Equipe do escritório na sala de reuniões | SO (`EquipeDesktop.png`, `EquipeMobile.png`) |
+| Trilho: vídeo | O letreiro da fachada ao anoitecer, numa aproximação lenta até o monograma dourado. O vídeo não toca sozinho: avança e volta com a rolagem, sem som. | Gerado com IA a partir da foto da fachada do SO (`estrutura.png`); prompts em `docs/midia-ia/prompts.md` |
 | Trilho, ato 2: manchete 1 | Rótulo **Atuação** · título **Para empresas e para pessoas.** · Assessoria jurídica a empresas em diferentes estágios do negócio e atendimento a pessoas físicas, do consultivo ao contencioso. | SO (mesmas frases de "Empresas" e "Pessoas") |
 | Trilho, ato 2: manchete 2 | Rótulo **Onde estamos** · título **No centro de Sousa.** · Rua Lafaiete Píres Ferreira, 35, Centro. Atendimento por telefone e presencial de segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | SO; GM confirma endereço e abertura |
 | Trilho, ato 2: manchete 3 | Rótulo **Contato** · título **Fale com o escritório.** · WhatsApp, telefone, e-mail ou uma visita ao escritório, no horário de atendimento. | Projeto; os canais são os do SO |
 | Trilho, ato 2: CTA | Seta em círculo **Falar pelo WhatsApp** | Projeto |
 | Trilho: medidor | Role para conhecer o escritório (00 a 100) | Projeto |
 | História em uma frase | Bárbara e Higor construíram a parceria desde o ensino médio e a levaram para a advocacia. Em 2015, escolheram Sousa como sede do escritório. · Resumo da história contada no site oficial do escritório. | SO (seção "nossa história") |
+| História: foto | Equipe do escritório na sala de reuniões | SO (`EquipeDesktop.png`) |
 | Número 1 | **11** anos de atuação em Sousa, contados desde 2015 | Calculado (ano atual − 2015). O SO também diz 11 anos. |
 | Número 2 | **32+** áreas do Direito, segundo informa o escritório | SO ("mais de 32 áreas") |
 | Número 3 | **2** sócios-fundadores | SO e CNPJ |
 | Índice de áreas | Título **Em que o escritório pode ajudar** · As oito áreas que o escritório destaca em seu site. Ele informa atuar em mais de 32. · as oito áreas com a definição de cada uma (tabela da página 2) | SO (oito áreas e "mais de 32"); definições do projeto |
 | Índice: convite e CTA | Não encontrou a sua área? Conte o seu caso ao escritório e ele orienta o melhor caminho. · **Falar com o escritório** (vai a Contato) | Projeto |
-| Onde estamos | Título **No centro de Sousa** · Rua Lafaiete Píres Ferreira, nº 35, Centro — Sousa/PB, CEP 58800-510. · Atendimento por telefone e presencial: segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | SO; GM |
+| Onde estamos | Título **Endereço e horário** (era "No centro de Sousa", que repetia a manchete 2 do trilho) · Rua Lafaiete Píres Ferreira, nº 35, Centro — Sousa/PB, CEP 58800-510. · Atendimento por telefone e presencial: segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | SO; GM |
 | Onde estamos: CTAs | **Ver no mapa** (Google Maps) · **Todos os contatos** (vai a Contato) | Projeto |
 | Onde estamos: foto | Fachada do escritório, com o letreiro dourado sobre mármore escuro | SO (`estrutura.png`, recortada) |
-| Chamada final | **Fale com o escritório.** · CTAs **Falar pelo WhatsApp** e **Solicitar consulta** (vai ao formulário de Contato) | Projeto |
+| Chamada final | **Fale com a MFV.** (era "Fale com o escritório.", que repetia a manchete 3 do trilho) · CTAs **Falar pelo WhatsApp** e **Solicitar consulta** (vai ao formulário de Contato) | Projeto |
 
 ## 2. Áreas de atuação (`/areas-de-atuacao`)
 
 | Seção | Texto no site | Fonte |
 |---|---|---|
 | Rótulo e título | Áreas de atuação · **Direito para empresas e para pessoas** | Projeto |
+| Topo: foto (ilustrativa) | Pastas e papéis amarrados com fita sobre uma mesa de mármore escuro, ao lado de uma luminária de latão. Sem texto legível. | Gerada com IA (prompt D) |
 | Introdução | O escritório informa atuar em mais de 32 áreas do Direito. Estas são as oito que ele destaca em seu site. | SO |
 | Convite final | **Não encontrou a sua área?** · A lista completa tem mais de 32 áreas. Conte o seu caso ao escritório e ele orienta o melhor caminho. | SO; projeto |
 | CTA | **Entrar em contato** (vai a Contato) | Projeto |
@@ -80,6 +83,7 @@ Os **nomes** das oito áreas são os que o SO destaca. As **definições** foram
 | Seção | Texto no site | Fonte |
 |---|---|---|
 | Rótulo e título | O escritório · **Um escritório de Sousa, desde 2015** | SO |
+| Topo: foto (ilustrativa) | O monograma dourado no mármore preto da fachada, de perto | Gerada com IA a partir da foto da fachada do SO (é o quadro final do vídeo da Home) |
 | Subtítulo | Há 11 anos, a MFV Advocacia atende empresas e pessoas físicas na Paraíba. | SO; cálculo |
 | História | Título **A história do escritório** · O escritório foi fundado por Bárbara de Melo Fernandes e Higor Vasconcelos de Almeida, sócios desde a origem. A parceria dos dois vem do ensino médio e se consolidou na advocacia. · A sede fica em Sousa desde 2015. A principal frente é a assessoria a empresas, em diferentes estágios do negócio. Pessoas físicas também são atendidas, tanto na orientação quanto nas ações judiciais. | SO |
 | História: foto | Retrato de duas pessoas da equipe diante de uma parede de mármore iluminada. Legenda: Foto da seção de história do site oficial do escritório. | SO (`DSC_9192.jpg`) |
@@ -94,6 +98,7 @@ Os **nomes** das oito áreas são os que o SO destaca. As **definições** foram
 | Seção | Texto no site | Fonte |
 |---|---|---|
 | Rótulo e título | Contato · **Fale com o escritório** | Projeto |
+| Topo: foto (ilustrativa) | A sala de reuniões do escritório, vazia | Editada com IA a partir da foto da equipe do SO (`EquipeDesktop.png`): as pessoas foram tiradas, e o nome na TV veio da foto original |
 | Introdução | Escolha o canal que preferir. O atendimento por telefone e presencial é de segunda a sexta-feira. | SO |
 
 | Canal | Dado | CTA | Fonte |
@@ -118,6 +123,7 @@ O formulário não envia dados a este site: ele monta o texto e abre o WhatsApp 
 | Seção | Texto no site | Fonte |
 |---|---|---|
 | Rótulo e título | Artigos · **Artigos do escritório** | Projeto |
+| Topo: foto (ilustrativa) | Um livro aberto de páginas lisas sobre uma mesa de madeira escura, com livros de capa escura ao fundo | Gerada com IA (prompt E) |
 | Introdução | Textos publicados no blog do escritório. Cada título abre o artigo no site oficial, em outra aba. | SO (blog) |
 
 | Artigo (título como publicado) | Data | Link | Fonte |
@@ -155,7 +161,7 @@ Os títulos são copiados como o blog os publica, inclusive sem acento em "atuac
 | E-mails pessoais dos sócios | Não são publicados pelo SO. |
 | Fotos individuais com nome | O escritório não diz quem é quem nas fotos. Por isso nenhuma foto está ligada a um nome. |
 | Varas, tribunais e "bases legais" por área | Estavam no código antigo sem fonte do escritório. Foram removidas do site público. |
-| Vídeos `MFV1.mp4` e `MFV3.mp4` do SO | Não usados: são mídia do escritório e pesam 15 MB e 2 MB. O trilho da Home usa a foto da equipe, sem vídeo. |
+| Vídeos `MFV1.mp4` e `MFV3.mp4` do SO | Não usados: são mídia do escritório e pesam 15 MB e 2 MB. Desde 30/11/2026 o trilho da Home usa um vídeo próprio de 8 s (3,4 MB, sem som), gerado com IA a partir da foto da fachada. |
 
 ## Divergências entre fontes
 
@@ -170,3 +176,17 @@ Os títulos são copiados como o blog os publica, inclusive sem acento em "atuac
 ## Mídia e direitos
 
 Logotipo, fotos e vídeos são do escritório e foram copiados de mfv.adv.br para este projeto acadêmico. Eles estão otimizados em `static/img/`. O rodapé e os termos dizem isso. **Antes de publicar este site fora da sala de aula, peça autorização ao escritório.**
+
+### Mídia gerada com IA (30/11/2026)
+
+O vídeo da Home e as fotos do topo de Áreas de atuação, O escritório, Artigos e Contato foram feitos no Google Flow (Nano Banana Pro para imagem e Veo 3.1 para vídeo). Os prompts foram escritos pelo ChatGPT com os 7 princípios da aula e estão todos em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md).
+
+| Mídia | Parte de | O que vem da foto e o que a IA fez |
+|---|---|---|
+| Vídeo da Home (`static/video/`) e o pôster | Foto da fachada (`estrutura.png`) | Letreiro, mármore e monograma vêm da foto. A IA gerou o quadro inicial e o final a partir dela e fez a aproximação entre os dois. |
+| Topo de O escritório | Foto da fachada | Close do monograma gerado a partir da foto. É o quadro final do vídeo. |
+| Topo de Contato | Foto da equipe (`EquipeDesktop.png`) | A sala é a da foto. A IA tirou as quatro pessoas e completou o que estava atrás delas. O nome na TV foi recolocado da foto original. |
+| Topos de Áreas de atuação e de Artigos | Nenhuma foto | Natureza-morta ilustrativa (pastas, livros), sem texto legível. |
+| Prévia do link compartilhado (`static/img/compartilhar-mfv.jpg`, Open Graph) | Pôster do vídeo da Home | Recorte 1200×630 do primeiro quadro do vídeo. As letras do letreiro foram conferidas com zoom (ciclo 9). |
+
+Regras seguidas: nenhuma pessoa gerada, nenhum texto inventado e nada de balança, martelo ou estátua (Provimento 205/2021). Cada imagem foi conferida com zoom antes de entrar no site. As letras que a IA escreveu errado foram corrigidas com letras da foto real ou da própria imagem, como explica o arquivo de prompts. As fotos dos topos são decorativas (`alt=""`). O pedido de autorização acima vale também para elas, porque partem das fotos do escritório.

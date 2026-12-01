@@ -8,6 +8,17 @@
     <meta name="theme-color" content="#0b0b0c">
     <title>{% block titulo %}{{ escritorio.nomeFantasia }} | Melo Fernandes & Vasconcelos{% endblock %}</title>
     <meta name="description" content="{% block descricao %}MFV Advocacia — Melo Fernandes & Vasconcelos Advocacia, em Sousa, Paraíba.{% endblock %}">
+    {#- Prévia do link compartilhado (Open Graph): o WhatsApp, canal principal do escritório, mostra título,
+        descrição e a fachada. A imagem é o pôster do vídeo da Home recortado em 1200x630 (JPEG). -#}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MFV Advocacia">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="{{ self.titulo() | striptags }}">
+    <meta property="og:description" content="{{ self.descricao() | striptags }}">
+    <meta property="og:image" content="{{ url_for('static', filename='img/compartilhar-mfv.jpg', _external=True, _scheme='https') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Letreiro dourado da MFV Advocacia na fachada do escritório, em Sousa, Paraíba">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='img/favicon-64.png') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
     <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>

@@ -14,8 +14,10 @@ O negócio é o escritório real **Melo Fernandes & Vasconcelos Advocacia (MFV)*
 | [briefing.md](briefing.md) | PARA QUEM e POR QUÊ | Negócio, público, problema, objetivo, proposta de valor, diferenciais, CTA, personalidade e materiais |
 | [mapa-site.md](mapa-site.md) | O QUE será construído | **O único mapa:** páginas, seções, informação e ação esperada de cada uma |
 | [conteudo.md](conteudo.md) | O QUE será comunicado | Textos e CTAs de cada página e a **fonte de cada fato** |
-| [design-system.md](design-system.md) | COMO deve parecer e se comportar | Referência do Refero (texto original intacto) mais duas extensões datadas ao final |
+| [design-system.md](design-system.md) | COMO deve parecer e se comportar | Referência do Refero (texto original intacto) mais três extensões datadas ao final |
 | [auditoria.md](auditoria.md) | Etapas 9 e 10 | Auditoria, ciclos de refinamento, checklist, pendências e pergunta final |
+
+A mídia gerada com IA para a aula de 29/11 (o vídeo da Home, as fotos dos topos e o mockup para a apresentação) está registrada em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md), com todos os prompts usados.
 
 ## Conformidade com o roteiro
 
@@ -24,11 +26,11 @@ O negócio é o escritório real **Melo Fernandes & Vasconcelos Advocacia (MFV)*
 | 1 e 2 | `briefing.md` com público-alvo, problema, objetivo, proposta de valor, diferenciais, CTA, personalidade e materiais | `briefing.md` | Cumprido |
 | 3 | `mapa-site.md` com pelo menos 4 páginas e 4 campos por página | `mapa-site.md` | Cumprido: 5 páginas, mais 4 de apoio |
 | 4 | `conteudo.md` sem Lorem Ipsum e sem fatos inventados | `conteudo.md` | Cumprido, com a fonte de cada dado |
-| 5 | `design-system.md` do Refero, "não altere inicialmente" | `design-system.md` | Texto original intacto, conferido por teste. Duas extensões ao final, a pedido do autor (veja a pendência 10 da auditoria) |
+| 5 | `design-system.md` do Refero, "não altere inicialmente" | `design-system.md` | Texto original intacto, conferido por teste. Três extensões ao final, a pedido do autor (veja a pendência 10 da auditoria) |
 | 6 | Pasta com os quatro `.md` e uma pasta `site/` | Raiz do repositório | **Diferente:** não há pasta `site/` (veja a nota abaixo) |
 | 8 | Pelo menos 4 páginas navegáveis, responsivas e com a mesma identidade | `templates/publico/` | Cumprido, com testes automáticos |
 | 9 | `auditoria.md` com pelo menos 5 pontos e os 8 critérios | `auditoria.md` | Cumprido: 10 pontos |
-| 10 | Pelo menos 3 ciclos: problema → prompt → resultado | `auditoria.md` | 6 ciclos |
+| 10 | Pelo menos 3 ciclos: problema → prompt → resultado | `auditoria.md` | 8 ciclos |
 | Final | Checklist e pergunta final | `auditoria.md`, seções 4 e 6 | Checklist feito. **A resposta à pergunta final é um rascunho: reescreva com as suas palavras** |
 
 ## Estrutura de pastas
@@ -38,6 +40,7 @@ sistemaEscritorio/                  # faz o papel da pasta "projeto/" do roteiro
 ├── briefing.md · mapa-site.md · conteudo.md · design-system.md · auditoria.md
 ├── README.md · AGENTS.md
 ├── docs/sistema-interno/           # briefing do sistema de gestão (versão anterior)
+├── docs/midia-ia/                  # prompts da mídia gerada com IA e o mockup da apresentação
 │
 ├── app.py · servidor.py · config.py · comandos.py   # entrada WSGI, fábrica Flask, config, CLI
 ├── blueprints/ · servicos/ · modelos/ · dao/        # rotas, regras, entidades e persistência
