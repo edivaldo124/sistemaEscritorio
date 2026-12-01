@@ -1,0 +1,167 @@
+{% extends "layouts/publico.html" %}
+{% block titulo %}MFV Advocacia — Melo Fernandes & Vasconcelos | Sousa, Paraíba{% endblock %}
+{% block descricao %}Advocacia em Sousa, Paraíba, desde {{ escritorio.fundacao }}: assessoria jurídica a empresas e atendimento a pessoas físicas, do consultivo ao contencioso.{% endblock %}
+{% block conteudo %}
+{% include "components/abertura.html" %}
+
+{#- Trilho cinematográfico (padrão Framerate portado para CSS + JS, com vídeo controlado pela rolagem).
+    O trilho tem várias alturas de tela; o palco fica fixo e a rolagem avança o "filme":
+      ato 1 - o título à frente e o vídeo da fachada num painel de vidro, que se endireita e cresce até a tela cheia;
+      ato 2 - sobre o vídeo, as manchetes trocam conforme o progresso, com o medidor 00-100 no canto.
+    O vídeo (gerado no Google Flow a partir da foto real da fachada) não toca sozinho: static/js/site.js
+    leva o currentTime ao progresso da rolagem, para a frente e para trás, como nas páginas de produto da Apple.
+    Sem JavaScript ou com movimento reduzido o trilho vira uma seção comum: título, o pôster parado e botões. -#}
+<section class="trilho" data-trilho aria-labelledby="hero-titulo">
+    <div class="palco palco--filme escuro" data-palco>
+        <div class="palco__fundo" aria-hidden="true"></div>
+        <div class="palco__monograma monograma" aria-hidden="true"></div>
+        <div class="palco__particulas" data-particulas aria-hidden="true"></div>
+
+        <div class="ato ato--abertura" data-ato="1">
+            <h1 class="palco__titulo" id="hero-titulo">
+                <span class="palco__linha"><span>Melo Fernandes</span></span>
+                <span class="palco__linha"><span>&amp; Vasconcelos</span></span>
+            </h1>
+            <p class="palco__sub">Advocacia próxima para empresas e pessoas de Sousa e região, desde {{ escritorio.fundacao }}.</p>
+            <div class="acoes-linha palco__acoes">
+                <a class="botao botao--primario" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+                <a class="botao" href="{{ url_for('publico.escritorio') }}">Conhecer o escritório</a>
+            </div>
+        </div>
+
+        <div class="filme" data-filme role="img"
+             aria-label="Letreiro da fachada da MFV Advocacia ao anoitecer: o monograma e o nome do escritório em metal dourado sobre mármore preto">
+            <video class="filme__video" data-video muted playsinline preload="auto" disablepictureinpicture
+                   poster="{{ url_for('static', filename='img/hero-fachada-poster.webp') }}"
+                   width="1280" height="720" aria-hidden="true" tabindex="-1">
+                <source media="(orientation: portrait)" src="{{ url_for('static', filename='video/hero-fachada-vertical.mp4') }}" type="video/mp4">
+                <source src="{{ url_for('static', filename='video/hero-fachada.mp4') }}" type="video/mp4">
+            </video>
+            <div class="filme__veu" aria-hidden="true"></div>
+        </div>
+
+        <div class="ato ato--filme" data-ato="2" inert>
+            <div class="ato__base">
+                <div class="manchetes" data-manchetes>
+                    {% for manchete in manchetes %}
+                    <div class="manchete{% if loop.first %} manchete--ativa{% else %} manchete--depois{% endif %}">
+                        <p class="manchete__rotulo">{{ manchete.rotulo }}</p>
+                        <p class="manchete__titulo">
+                            {% for linha in manchete.linhas %}<span class="manchete__linha"><span>{{ linha }}</span></span>{% endfor %}
+                        </p>
+                        <p class="manchete__detalhe">{{ manchete.detalhe }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                <a class="seta-circulo" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp (abre em outra aba)">
+                    <span>Falar pelo WhatsApp</span>
+                    <span class="seta-circulo__disco" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="medidor" aria-hidden="true">
+            <span class="medidor__rotulo">Role para conhecer o escritório</span>
+            <span class="medidor__linha"><span data-medidor-fill></span></span>
+            <span class="medidor__valor" data-medidor-valor>00</span>
+        </div>
+    </div>
+</section>
+
+<section class="secao escuro" aria-labelledby="afirmacao">
+    <div class="contentor">
+        <p class="afirmacao" id="afirmacao" data-palavras>Bárbara e Higor construíram a parceria desde o ensino médio e a levaram para a advocacia. Em {{ escritorio.fundacao }}, escolheram Sousa como sede do escritório.</p>
+        <p class="afirmacao__fonte">Resumo da história contada no site oficial do escritório.</p>
+        <figure class="afirmacao__foto foto-cartao" data-tilt>
+            <img src="{{ url_for('static', filename='img/hero-equipe-desktop.webp') }}"
+                 alt="Quatro integrantes da equipe da MFV Advocacia na sala de reuniões do escritório"
+                 width="1366" height="613" loading="lazy" decoding="async">
+        </figure>
+    </div>
+</section>
+
+<section class="secao secao--sem-topo escuro" aria-label="O escritório em números">
+    <div class="contentor">
+        {#- Os números aparecem já no valor final, sem contagem: durante uma contagem a página mostraria valores
+            que o escritório nunca informou (a regra de integridade do briefing vale para cada quadro). -#}
+        <div class="numeros">
+            <div class="numero">
+                <p class="numero__valor">{{ anos_atuacao }}</p>
+                <p class="numero__rotulo">anos de atuação em Sousa, contados desde {{ escritorio.fundacao }}</p>
+            </div>
+            <div class="numero">
+                <p class="numero__valor">{{ mais_de_n_areas }}+</p>
+                <p class="numero__rotulo">áreas do Direito, segundo informa o escritório</p>
+            </div>
+            <div class="numero">
+                <p class="numero__valor">2</p>
+                <p class="numero__rotulo">sócios-fundadores</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="secao secao--papel" aria-labelledby="atuacao">
+    <div class="contentor">
+        <div class="cabeca-secao">
+            <h2 id="atuacao">Em que o escritório pode ajudar</h2>
+            <p>As oito áreas que o escritório destaca em seu site. Ele informa atuar em mais de {{ mais_de_n_areas }}.</p>
+        </div>
+        <ul class="indice">
+            {% for area in areas %}
+            <li class="indice__item">
+                <a href="{{ url_for('publico.areas') }}#{{ area.slug }}">
+                    <span class="indice__nome">{{ area.titulo }}</span>
+                    <span class="indice__resumo">{{ area.resumo }}</span>
+                    <span class="indice__seta" aria-hidden="true">›</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="indice__rodape">
+            <p>Não encontrou a sua área? Conte o seu caso ao escritório e ele orienta o melhor caminho.</p>
+            <a class="botao" href="{{ url_for('publico.contato') }}">Falar com o escritório</a>
+        </div>
+    </div>
+</section>
+
+<section class="secao secao--marfim" aria-labelledby="onde">
+    <div class="contentor">
+        <div class="duas-colunas">
+            <div class="duas-colunas__texto">
+                <h2 id="onde">Endereço e horário</h2>
+                <p>{{ escritorio.endereco.completo }}.</p>
+                <p>Atendimento por telefone e presencial: {{ escritorio.contatos.horarioAtendimento | lower }}.</p>
+                <div class="acoes-linha">
+                    <a class="botao" href="{{ escritorio.contatos.mapaUrl }}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>
+                    <a class="botao" href="{{ url_for('publico.contato') }}">Todos os contatos</a>
+                </div>
+            </div>
+            <div class="foto-cartao" data-tilt>
+                <img src="{{ url_for('static', filename='img/fachada-mfv.webp') }}"
+                     alt="Fachada do escritório da MFV Advocacia, com o letreiro dourado sobre revestimento de mármore escuro"
+                     width="810" height="600" loading="lazy" decoding="async">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="secao secao--com-foto escuro" aria-labelledby="chamada-final">
+    {#- Mesa da sala de reuniões pronta para a consulta, gerada com IA a partir da foto real da sala: só ilustrativa. -#}
+    <picture class="secao__foto" aria-hidden="true">
+        <source media="(max-width: 880px)" srcset="{{ url_for('static', filename='img/inicio-consulta-800.webp') }}">
+        <img src="{{ url_for('static', filename='img/inicio-consulta.webp') }}" alt="" width="1376" height="768" loading="lazy" decoding="async">
+    </picture>
+    <div class="contentor">
+        <div class="encerramento">
+            <div class="encerramento__monograma monograma" aria-hidden="true"></div>
+            <h2 class="encerramento__titulo" id="chamada-final">Fale com a MFV.</h2>
+            <p class="palco__sub">Conte o seu caso. A conversa pode começar agora, pelo WhatsApp.</p>
+            <div class="acoes-linha">
+                <a class="botao botao--primario" href="{{ escritorio.contatos.whatsappUrl }}" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+                <a class="botao" href="{{ url_for('publico.contato') }}#consulta">Solicitar consulta</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

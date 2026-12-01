@@ -1,0 +1,1599 @@
+/*
+ * Site público da MFV Advocacia — Início, Áreas de atuação, O escritório, Contato.
+ * Linguagem Apple Design sobre o design-system.md (extensões de 06/11 e de 10/11/2026):
+ *   faixas escuras e claras alternadas, menu translúcido, botões em pílula e um único momento 3D por página.
+ * Na Home esse momento é o trilho cinematográfico (padrão Framerate, portado sem vídeo): o palco fica fixo
+ * e a rolagem endireita o painel de vidro com a foto da equipe até a tela cheia; sobre a foto, as manchetes
+ * trocam conforme o progresso e o medidor conta de 00 a 100. Profundidade em CSS puro (perspective + translateZ).
+ * Nenhuma cor é escrita aqui: tudo vem de tokens.css, inclusive as transparências rgba(var(--x-rgb), alfa).
+ * As variáveis --p, --a1, --a2, --livre, --escala, --dx, --dy, --inclina, --veu, --sy, --rx, --ry, --mx, --my,
+ * --gx e --gy são escritas por static/js/site.js; sem JavaScript tudo fica parado e legível.
+ */
+
+.conteudo-publico {
+    padding-top: 0;
+}
+
+.escuro {
+    background: var(--obsidiana);
+    color: var(--luz);
+}
+
+/* Monograma do logotipo usado como marca d'água dourada */
+.monograma {
+    background: var(--gradiente-ouro);
+    -webkit-mask: url("../img/monograma-mfv.webp") center / contain no-repeat;
+    mask: url("../img/monograma-mfv.webp") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* Microtexto do padrão Framerate: rótulos do medidor, da abertura, das manchetes e da seta em círculo */
+.manchete__rotulo,
+.medidor,
+.abertura,
+.seta-circulo {
+    font-size: var(--texto-micro);
+    font-weight: 500;
+    letter-spacing: var(--tracking-micro);
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* ---------- Cabeçalho (menu translúcido, como no Apple Design) ---------- */
+.cabecalho {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(var(--obsidiana-rgb), 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    color: var(--luz);
+    border-bottom: 1px solid var(--linha-escura);
+    transition: background-color 0.3s var(--ease-apple);
+}
+
+.cabecalho--rolado {
+    background: rgba(var(--obsidiana-rgb), 0.88);
+}
+
+.cabecalho__faixa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-24);
+    min-height: var(--altura-cabecalho);
+}
+
+.cabecalho__marca {
+    display: block;
+    flex-shrink: 0;
+}
+
+.cabecalho__marca img {
+    width: auto;
+    height: 34px;
+}
+
+.cabecalho__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+    font-size: 0.8125rem;
+}
+
+.cabecalho__nav a:not(.botao) {
+    padding-block: 6px;
+    border-bottom: 1px solid transparent;
+    color: var(--luz-2);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.cabecalho__nav a:not(.botao):hover {
+    color: var(--luz);
+}
+
+.cabecalho__nav a[aria-current="page"] {
+    color: var(--luz);
+    border-bottom-color: var(--ouro-2);
+}
+
+.cabecalho__cta.botao {
+    min-height: 36px;
+    padding: 7px 18px;
+    border-color: var(--ouro-2);
+    color: var(--ouro-3);
+    font-size: 0.8125rem;
+}
+
+.cabecalho__cta.botao:hover {
+    background: var(--ouro-2);
+    border-color: var(--ouro-2);
+    color: var(--obsidiana);
+}
+
+/* O WhatsApp de fora do menu só aparece no celular (@media abaixo) */
+.cabecalho__cta.cabecalho__cta--movel {
+    display: none;
+}
+
+.cabecalho__menu {
+    display: none;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--linha-escura);
+    border-radius: var(--raio-botao);
+    background: transparent;
+    color: var(--luz);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+@media (max-width: 880px) {
+    .cabecalho__faixa {
+        flex-wrap: wrap;
+        gap: var(--espaco-12);
+        padding-block: 10px;
+    }
+
+    .js .cabecalho__menu {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* Ação principal a um toque (briefing.md): o WhatsApp sai do menu e fica ao lado do botão Menu */
+    .js .cabecalho__cta.cabecalho__cta--movel {
+        display: inline-flex;
+        margin-left: auto;
+        min-height: 44px;
+    }
+
+    .js .cabecalho__nav .cabecalho__cta {
+        display: none;
+    }
+
+    .js .cabecalho__nav {
+        display: none;
+    }
+
+    .js .cabecalho__nav.aberto {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espaco-4);
+        padding: var(--espaco-12) clamp(1.25rem, 4vw, 2.5rem) var(--espaco-32);
+        background: var(--obsidiana);
+        border-bottom: 1px solid var(--linha-escura);
+        font-size: 1.0625rem;
+    }
+
+    .js .cabecalho__nav.aberto a:not(.botao) {
+        padding-block: 14px;
+        border-bottom: 1px solid var(--linha-escura);
+    }
+
+    .js .cabecalho__nav.aberto .cabecalho__cta {
+        margin-top: var(--espaco-16);
+        min-height: 44px;
+    }
+}
+
+/* Celular estreito (360-400 px): logotipo e botões um pouco menores para a faixa caber numa linha */
+@media (max-width: 400px) {
+    .cabecalho__faixa {
+        gap: var(--espaco-10);
+    }
+
+    .cabecalho__marca img {
+        height: 28px;
+    }
+
+    .cabecalho__cta.botao,
+    .cabecalho__menu {
+        padding-inline: 13px;
+    }
+}
+
+/* Abaixo de 340 px não cabem os dois botões: o WhatsApp volta para dentro do menu */
+@media (max-width: 340px) {
+    .js .cabecalho__cta.cabecalho__cta--movel {
+        display: none;
+    }
+
+    .js .cabecalho__nav .cabecalho__cta {
+        display: inline-flex;
+    }
+}
+
+/* ---------- Palco (base comum da Home e das páginas internas) ---------- */
+.palco {
+    --p: 0; /* progresso da rolagem no trilho, 0 a 1 */
+    --a1: 0; /* ato 1 concluído: 0 = painel de vidro, 1 = foto em tela cheia */
+    --a2: 0; /* opacidade do ato 2 (manchetes) */
+    --livre: 1; /* 1 - --a1: quanto o painel ainda é um painel (raio, brilho, inclinação) */
+    --escala: 1;
+    --dx: 0px;
+    --dy: 0px;
+    --inclina: 0deg;
+    --veu: 0;
+    --sy: 0px;
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 0px;
+    --my: 0px;
+    --gx: 50%;
+    --gy: 15%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--obsidiana);
+    color: var(--luz);
+}
+
+.palco__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(60% 50% at 50% 0%, rgba(var(--ouro-2-rgb), 0.22), transparent 72%),
+        radial-gradient(40% 40% at 88% 62%, rgba(var(--bronze-rgb), 0.2), transparent 72%), var(--obsidiana);
+}
+
+/* Camada mais ao fundo: o monograma dourado, que anda em sentido oposto ao do mouse */
+.palco__monograma {
+    position: absolute;
+    left: 50%;
+    top: 2%;
+    z-index: -1;
+    width: min(74vw, 860px);
+    aspect-ratio: 3500 / 2816;
+    opacity: calc(0.17 * var(--livre));
+    -webkit-mask: url("../img/monograma-mfv.webp") center / contain no-repeat,
+        linear-gradient(#000 40%, transparent 78%);
+    -webkit-mask-composite: source-in;
+    mask: url("../img/monograma-mfv.webp") center / contain no-repeat, linear-gradient(#000 40%, transparent 78%);
+    mask-composite: intersect;
+    transform: translate3d(calc(-50% - var(--mx)), calc(var(--sy) * 0.12 - var(--my)), -160px)
+        rotateY(calc(var(--ry) * -0.8));
+}
+
+.palco__titulo {
+    position: relative;
+    font-size: var(--texto-display);
+    line-height: var(--entrelinha-display);
+    letter-spacing: var(--tracking-display);
+    transform: translate3d(calc(var(--mx) * 0.4), 0, 70px);
+}
+
+/* As linhas do título sobem de trás de uma máscara. Com "anima" elas esperam a abertura (html.pronto);
+   se o script principal não chegar, sobem sozinhas depois de 2,4 s. */
+.palco__linha {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.09em;
+}
+
+.palco__linha > span {
+    display: block;
+}
+
+.anima .palco__linha > span {
+    transform: translateY(112%);
+    animation: subir-tarde 1.1s var(--ease-saida) 2.4s forwards;
+}
+
+.anima.pronto .palco__linha > span {
+    animation: subir 1.1s var(--ease-saida) forwards;
+    animation-delay: calc(0.15s + var(--i, 0) * 0.12s);
+}
+
+.palco__linha:nth-child(2) > span {
+    --i: 1;
+}
+
+.palco__sub {
+    max-width: 44ch;
+    margin-inline: auto;
+    font-size: var(--texto-subtitulo);
+    color: var(--luz-2);
+}
+
+.palco__acoes {
+    justify-content: center;
+}
+
+.anima .ato--abertura .palco__sub,
+.anima .ato--abertura .palco__acoes {
+    opacity: 0;
+    animation: aparecer-tarde 0.9s var(--ease-saida) 2.8s forwards;
+}
+
+.anima.pronto .ato--abertura .palco__sub,
+.anima.pronto .ato--abertura .palco__acoes {
+    animation: aparecer 0.9s var(--ease-saida) 0.7s forwards;
+}
+
+/* Partículas douradas em profundidades diferentes (criadas por site.js) */
+.palco__particulas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: var(--livre);
+    pointer-events: none;
+}
+
+.particula {
+    position: absolute;
+    left: var(--px);
+    top: var(--py);
+    width: var(--ps);
+    height: var(--ps);
+    border-radius: 50%;
+    background: var(--ouro-3);
+    opacity: var(--po);
+    transform: translateZ(var(--pz));
+    animation: flutuar var(--pd) ease-in-out var(--pa) infinite alternate;
+}
+
+@keyframes subir {
+    to {
+        transform: none;
+    }
+}
+
+@keyframes subir-tarde {
+    to {
+        transform: none;
+    }
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes aparecer-tarde {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes flutuar {
+    to {
+        transform: translate3d(14px, -22px, var(--pz));
+    }
+}
+
+/* ---------- Trilho cinematográfico da Home ---------- */
+.trilho {
+    position: relative;
+    background: var(--obsidiana);
+}
+
+.anima .trilho {
+    height: var(--altura-trilho);
+}
+
+.palco--filme {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: calc(var(--altura-cabecalho) + clamp(1.5rem, 4vh, 3rem)) clamp(1.25rem, 4vw, 2.5rem)
+        clamp(1.5rem, 4vh, 2.5rem);
+    perspective: var(--perspectiva);
+}
+
+.anima .palco--filme {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 540px;
+}
+
+/* Ato 1: título à frente; some e sobe enquanto o painel cresce */
+.ato--abertura {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-20);
+    text-align: center;
+    transform: translate3d(0, calc(var(--a1) * -16vh), 0);
+    opacity: calc(1 - var(--a1) * 2.4);
+}
+
+/* O filme: o vídeo da fachada (gerado no Google Flow a partir da foto real). Nasce como painel de vidro
+   inclinado e, com a rolagem, se endireita, perde o raio e cresce até cobrir o palco (escala e deslocamento
+   medidos por site.js); ao mesmo tempo a rolagem avança o vídeo, do letreiro inteiro ao monograma. */
+.filme {
+    position: relative;
+    z-index: 1;
+    align-self: end;
+    justify-self: center;
+    width: min(1000px, 100%);
+    height: min(44svh, 520px);
+    max-height: 100%;
+    margin-top: var(--espaco-32);
+    border-radius: calc(var(--raio-painel) * var(--livre));
+    overflow: hidden;
+    box-shadow: var(--sombra-vidro);
+    transform-origin: 50% 50%;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(var(--escala))
+        rotateX(calc(var(--inclina) + var(--rx) * var(--livre))) rotateY(calc(var(--ry) * var(--livre)));
+    will-change: transform;
+}
+
+.filme__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* o painel corta o vídeo em cima e embaixo: o recorte sobe com a rolagem, acompanhando a câmera que vai do
+       letreiro (no meio do quadro) ao monograma (no alto do quadro) */
+    object-position: 50% calc(42% - 27% * var(--p));
+    background: var(--obsidiana);
+    transform: scale(1.03) translate3d(calc(var(--mx) * -0.18 * var(--a1)), calc(var(--my) * -0.18 * var(--a1)), 0);
+}
+
+/* Brilho de vidro que segue o ponteiro, só enquanto é painel */
+.filme::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(520px circle at var(--gx) var(--gy), rgba(var(--branco-rgb), 0.16), transparent 62%);
+    opacity: var(--livre);
+    pointer-events: none;
+}
+
+/* Véu que escurece a base da foto para o texto claro ler em tela cheia */
+.filme__veu {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(var(--obsidiana-rgb), 0.94) 0%, rgba(var(--obsidiana-rgb), 0.52) 40%,
+            rgba(var(--obsidiana-rgb), 0.12) 72%, transparent 100%),
+        linear-gradient(to bottom, rgba(var(--obsidiana-rgb), 0.85) 0%, transparent 28%),
+        rgba(var(--obsidiana-rgb), var(--veu-filme));
+    opacity: var(--veu);
+}
+
+/* Ato 2: manchetes sobre a foto, na faixa inferior (terço de baixo, como no design system) */
+.ato--filme {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(4.75rem, 12vh, 7.5rem);
+    opacity: var(--a2);
+}
+
+.anima .ato--filme {
+    display: flex;
+}
+
+.ato__base {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espaco-32);
+    width: min(var(--largura-pagina), 100%);
+    margin-inline: auto;
+}
+
+.manchetes {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.manchete {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: var(--espaco-16);
+    align-content: end;
+    justify-items: start;
+    opacity: 0;
+    transition: opacity 260ms ease;
+}
+
+.manchete--ativa {
+    opacity: 1;
+}
+
+/* Ouro claro: sobre o monograma dourado do vídeo o --ouro-2 ficava em 2,9:1 no celular (ciclo 9 da auditoria) */
+.manchete__rotulo {
+    color: var(--ouro-3);
+}
+
+.manchete__titulo {
+    max-width: 12ch;
+    font-family: var(--fonte-display);
+    font-weight: 300;
+    font-size: clamp(3rem, 9.2vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+}
+
+.manchete__linha {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+}
+
+.manchete__linha > span {
+    display: block;
+    transform: translateY(112%);
+    transition: transform var(--dur-manchete) var(--ease-expo);
+    will-change: transform;
+}
+
+.manchete--antes .manchete__linha > span {
+    transform: translateY(-112%);
+}
+
+.manchete--ativa .manchete__linha > span {
+    transform: none;
+}
+
+.manchete--ativa .manchete__linha:nth-child(2) > span {
+    transition-delay: 75ms;
+}
+
+.manchete__rotulo,
+.manchete__detalhe {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 260ms ease, transform 460ms var(--ease-expo);
+}
+
+.manchete--antes .manchete__rotulo,
+.manchete--antes .manchete__detalhe {
+    transform: translateY(-14px);
+}
+
+.manchete--ativa .manchete__rotulo,
+.manchete--ativa .manchete__detalhe {
+    opacity: 1;
+    transform: none;
+}
+
+.manchete--ativa .manchete__rotulo {
+    transition-delay: 90ms;
+}
+
+.manchete--ativa .manchete__detalhe {
+    transition-delay: 150ms;
+}
+
+.manchete__detalhe {
+    max-width: 40ch;
+    font-size: var(--texto-subtitulo);
+    color: var(--luz-2);
+}
+
+/* Ação do ato 2 (padrão Framerate): rótulo + círculo de 56 px que inverte no hover */
+.seta-circulo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--espaco-16);
+    color: var(--luz);
+}
+
+.seta-circulo__disco {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--ouro-2);
+    border-radius: 50%;
+    color: var(--ouro-3);
+    font-size: 1.375rem;
+    line-height: 1;
+    transition: background-color 180ms ease, color 180ms ease, transform 300ms var(--ease-saida);
+}
+
+.seta-circulo:hover .seta-circulo__disco,
+.seta-circulo:focus-visible .seta-circulo__disco {
+    background: var(--ouro-2);
+    color: var(--obsidiana);
+    transform: translate(2px, -2px);
+}
+
+/* Medidor de rolagem: linha de 1 px que enche + contador 00-100 (atualizados por site.js) */
+.medidor {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    bottom: clamp(1.25rem, 3.5vh, 1.75rem);
+    z-index: 4;
+    display: none;
+    grid-template-columns: 1px minmax(0, 132px);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--espaco-16);
+    min-height: 104px;
+    align-items: end;
+    text-align: right;
+    color: var(--luz-3);
+}
+
+.anima .medidor {
+    display: grid;
+}
+
+.medidor__rotulo {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.medidor__linha {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 100%;
+    background: rgba(var(--luz-rgb), 0.3);
+}
+
+/* Enche com transform a partir do --p que site.js já escreve: nada de layout a cada quadro da rolagem */
+.medidor__linha > span {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: var(--ouro-2);
+    transform: scaleY(max(0.04, var(--p)));
+    transform-origin: 50% 100%;
+}
+
+.medidor__valor {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    margin-top: var(--espaco-8);
+    font-variant-numeric: tabular-nums;
+    color: var(--luz);
+}
+
+/* ---------- Abertura (tela de carregamento curta, só na primeira página da aba) ---------- */
+.abertura {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-abertura);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--espaco-24) clamp(1.25rem, 4vw, 2.5rem) var(--espaco-32);
+    transition: opacity var(--dur-abertura) ease, visibility var(--dur-abertura) ease;
+}
+
+.abertura-pendente .abertura {
+    display: flex;
+}
+
+/* Rolagem travada só enquanto a abertura está na tela (e só nas páginas que a têm) */
+html.abertura-pendente:has(.abertura):not(.pronto) {
+    overflow: hidden;
+}
+
+.abertura--fim {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.abertura__topo,
+.abertura__base {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espaco-16);
+    color: var(--luz-3);
+}
+
+.abertura__topo span:first-child {
+    color: var(--luz);
+}
+
+.abertura__centro {
+    display: grid;
+    gap: var(--espaco-24);
+    width: min(320px, 72vw);
+}
+
+.abertura__centro img {
+    width: min(260px, 60vw);
+    height: auto;
+}
+
+.abertura__barra {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 1px;
+    overflow: hidden;
+    background: rgba(var(--luz-rgb), 0.22);
+}
+
+.abertura__barra > span {
+    position: absolute;
+    inset: 0 auto 0 -35%;
+    width: 35%;
+    background: var(--ouro-2);
+    animation: varrer 1.35s ease-in-out infinite;
+}
+
+@keyframes varrer {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(385%);
+    }
+}
+
+/* ---------- Cabeça das páginas internas: mesmo palco, sem a foto ---------- */
+.palco--pagina {
+    padding-top: var(--altura-cabecalho);
+}
+
+.palco__cena {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: var(--espaco-24);
+    padding-block: clamp(3.5rem, 9vh, 6rem) clamp(3rem, 8vh, 5.5rem);
+    perspective: var(--perspectiva);
+    transform-style: preserve-3d;
+    text-align: left;
+}
+
+/* Foto de fundo das páginas internas (gerada ou editada com IA a partir das fotos reais do escritório, ilustrativa).
+   O véu escurece o lado esquerdo, onde ficam o rótulo, o título e o texto. */
+.palco__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.palco__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% 50%;
+    transform: translate3d(0, calc(var(--sy) * 0.12), 0) scale(1.04);
+}
+
+.palco__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(var(--obsidiana-rgb), 0.96) 0%, rgba(var(--obsidiana-rgb), 0.82) 38%,
+            rgba(var(--obsidiana-rgb), 0.35) 70%, rgba(var(--obsidiana-rgb), 0.2) 100%),
+        linear-gradient(to top, var(--obsidiana) 0%, transparent 30%);
+}
+
+.palco--com-foto .palco__monograma {
+    display: none;
+}
+
+.palco--pagina .palco__monograma {
+    left: auto;
+    right: -6%;
+    top: 4%;
+    width: min(52vw, 640px);
+    transform: translate3d(calc(0px - var(--mx)), calc(var(--sy) * 0.25 - var(--my)), -120px);
+}
+
+.palco--pagina .palco__titulo {
+    max-width: 16ch;
+    font-size: var(--texto-titulo-pagina);
+    /* sem avanço em Z: a perspectiva ampliaria o título e o empurraria sobre o rótulo acima */
+    transform: translate3d(calc(var(--mx) * 0.4), calc(var(--sy) * -0.18), 0);
+}
+
+.palco--pagina .palco__sub {
+    max-width: 52ch;
+    margin-inline: 0;
+}
+
+.rotulo {
+    font-size: var(--texto-legenda);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bronze);
+}
+
+.escuro .rotulo {
+    color: var(--ouro-2);
+}
+
+/* ---------- Seções ---------- */
+.secao {
+    padding-block: var(--intervalo-secao);
+}
+
+.secao--marfim {
+    background: var(--marfim);
+}
+
+.secao--papel {
+    background: var(--parchment);
+}
+
+.secao--sem-topo {
+    padding-top: 0;
+}
+
+/* Seção com foto de fundo (gerada com IA a partir das fotos reais, ilustrativa). O véu mais forte no centro
+   mantém o título e os botões centralizados acima de 4,5:1. */
+.secao--com-foto {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.secao__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.secao__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+}
+
+.secao__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(var(--obsidiana-rgb), 0.84) 0%, rgba(var(--obsidiana-rgb), 0.62) 70%),
+        linear-gradient(to bottom, var(--obsidiana) 0%, transparent 22%, transparent 78%, var(--obsidiana) 100%);
+}
+
+.secao--com-foto .encerramento__monograma {
+    display: none;
+}
+
+.cabeca-secao {
+    max-width: 46rem;
+    margin-bottom: var(--espaco-48);
+}
+
+.cabeca-secao--centro {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.cabeca-secao h2 {
+    margin-top: var(--espaco-8);
+    font-size: var(--texto-titulo);
+    letter-spacing: -0.02em;
+}
+
+.cabeca-secao p {
+    margin-top: var(--espaco-16);
+    font-size: var(--texto-subtitulo);
+    color: var(--tinta-2);
+}
+
+.escuro .cabeca-secao p {
+    color: var(--luz-2);
+}
+
+/* Frase que acende palavra por palavra ao rolar (escala de opacidade em --l) */
+.afirmacao {
+    max-width: 30ch;
+    margin-inline: auto;
+    font-family: var(--fonte-display);
+    font-size: clamp(1.875rem, 4.6vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.afirmacao__fonte {
+    margin-top: var(--espaco-32);
+    font-size: var(--texto-pequeno);
+    text-align: center;
+    color: var(--luz-3);
+}
+
+/* A foto da equipe saiu do topo (o vídeo da fachada entrou lá) e fecha a história dos sócios */
+.afirmacao__foto {
+    max-width: 1000px;
+    margin: var(--espaco-48) auto 0;
+}
+
+.afirmacao__foto img {
+    width: 100%;
+    height: auto;
+}
+
+.anima .palavra {
+    opacity: calc(0.2 + 0.8 * var(--l, 0));
+}
+
+/* ---------- Números ---------- */
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--linha-escura);
+}
+
+.numero {
+    padding: var(--espaco-40) var(--espaco-24) var(--espaco-8);
+    border-left: 1px solid var(--linha-escura);
+}
+
+.numero:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.numero__valor {
+    font-family: var(--fonte-display);
+    font-size: clamp(4rem, 9vw, 7rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--ouro-2);
+    background: var(--gradiente-ouro);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.numero__rotulo {
+    max-width: 28ch;
+    margin-top: var(--espaco-12);
+    font-size: var(--texto-pequeno);
+    color: var(--luz-3);
+}
+
+/* ---------- Índice de áreas da Home (lista editorial, sem cartões) ---------- */
+.indice {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--linha-clara);
+}
+
+.indice__item {
+    border-bottom: 1px solid var(--linha-clara);
+}
+
+.indice__item a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--espaco-16);
+    row-gap: var(--espaco-6);
+    align-items: center;
+    padding-block: var(--espaco-20);
+    transition: padding-left 0.35s var(--ease-saida);
+}
+
+.indice__nome {
+    font-family: var(--fonte-display);
+    font-weight: 300;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    transition: color 0.25s;
+}
+
+.indice__resumo {
+    grid-column: 1;
+    max-width: 44ch;
+    font-size: var(--texto-pequeno);
+    color: var(--tinta-2);
+}
+
+.indice__seta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--bronze);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s, transform 0.35s var(--ease-saida);
+}
+
+.indice__item a:hover,
+.indice__item a:focus-visible {
+    padding-left: var(--espaco-12);
+}
+
+.indice__item a:hover .indice__nome,
+.indice__item a:focus-visible .indice__nome {
+    color: var(--bronze);
+}
+
+.indice__item a:hover .indice__seta,
+.indice__item a:focus-visible .indice__seta {
+    opacity: 1;
+    transform: none;
+}
+
+.indice__rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-16) var(--espaco-32);
+    margin-top: var(--espaco-40);
+}
+
+.indice__rodape p {
+    max-width: 48ch;
+    color: var(--tinta-2);
+}
+
+/* ---------- Duas colunas ---------- */
+.duas-colunas {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+}
+
+.duas-colunas--invertida {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+}
+
+.duas-colunas__texto h2 {
+    margin-top: var(--espaco-8);
+    font-size: var(--texto-titulo);
+    letter-spacing: -0.02em;
+}
+
+.duas-colunas__texto p {
+    margin-top: var(--espaco-16);
+    max-width: 50ch;
+    color: var(--tinta-2);
+}
+
+.escuro .duas-colunas__texto p {
+    color: var(--luz-2);
+}
+
+.duas-colunas__texto .acoes-linha {
+    margin-top: var(--espaco-32);
+}
+
+.foto-cartao {
+    border-radius: var(--raio-painel);
+    overflow: hidden;
+    box-shadow: var(--sombra-hover);
+    transform: perspective(1100px) rotateX(var(--trx, 0deg)) rotateY(var(--try, 0deg));
+    transition: transform 0.5s var(--ease-saida);
+}
+
+.foto-cartao.inclinando {
+    transition: transform 0.08s linear;
+}
+
+.foto-cartao img {
+    width: 100%;
+    height: auto;
+}
+
+.legenda-foto {
+    margin-top: var(--espaco-12);
+    font-size: var(--texto-pequeno);
+    color: var(--tinta-2);
+}
+
+/* ---------- Áreas de atuação (página) ---------- */
+.lista-areas {
+    border-top: 1px solid var(--linha-clara);
+}
+
+.area {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--espaco-16) var(--espaco-48);
+    padding-block: var(--espaco-40);
+    border-bottom: 1px solid var(--linha-clara);
+    transition: padding-left 0.4s var(--ease-saida);
+}
+
+.area:hover {
+    padding-left: var(--espaco-16);
+}
+
+.area__nome {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    transition: color 0.3s;
+}
+
+.area:hover .area__nome {
+    color: var(--bronze);
+}
+
+.area__texto {
+    align-self: center;
+    max-width: 50ch;
+    font-size: var(--texto-subtitulo);
+    color: var(--tinta-2);
+}
+
+/* ---------- O escritório ---------- */
+.socios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-20);
+}
+
+.socio {
+    display: grid;
+    align-content: start;
+    gap: var(--espaco-12);
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border-radius: var(--raio-cartao);
+    background: var(--grafite-2);
+    box-shadow: inset 0 0 0 1px var(--linha-escura);
+}
+
+.socio__nome {
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.socio__papel {
+    color: var(--luz-3);
+}
+
+.socio .tag {
+    justify-self: start;
+    color: var(--ouro-2);
+}
+
+.linha-evento {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--espaco-12) var(--espaco-48);
+    padding-block: var(--espaco-32);
+    border-bottom: 1px solid var(--linha-clara);
+}
+
+.linha-evento:first-child {
+    border-top: 1px solid var(--linha-clara);
+}
+
+.linha-evento h3 {
+    font-size: 1.875rem;
+    font-weight: 400;
+}
+
+.linha-evento p {
+    max-width: 52ch;
+    margin-bottom: var(--espaco-8);
+    color: var(--tinta-2);
+}
+
+/* ---------- Contato ---------- */
+.contato {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+}
+
+.canais {
+    padding: var(--espaco-8) clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--raio-cartao);
+    background: var(--branco);
+    box-shadow: var(--sombra-cartao);
+}
+
+.canal {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--espaco-16);
+    padding-block: var(--espaco-20);
+    border-bottom: 1px solid var(--linha-clara);
+}
+
+.canal:last-child {
+    border-bottom: 0;
+}
+
+.canal dt {
+    padding-top: 2px;
+    font-size: var(--texto-pequeno);
+    color: var(--tinta-2);
+}
+
+.canal dd a {
+    color: var(--bronze);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.canal dd a:hover {
+    color: var(--tinta);
+}
+
+.formulario-contato {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--espaco-20);
+    padding: clamp(1.75rem, 3.4vw, 2.5rem);
+    border-radius: var(--raio-painel);
+    overflow: hidden;
+}
+
+.formulario-contato::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(80% 60% at 100% 0%, rgba(var(--ouro-2-rgb), 0.2), transparent 70%);
+}
+
+.formulario-contato h2 {
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.formulario-contato p {
+    color: var(--luz-2);
+}
+
+/* ---------- Encerramento ---------- */
+.encerramento {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-32);
+    text-align: center;
+}
+
+.encerramento__monograma {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: min(70vw, 640px);
+    aspect-ratio: 3500 / 2816;
+    opacity: 0.12;
+    transform: translate(-50%, -50%);
+}
+
+.encerramento__titulo {
+    max-width: 14ch;
+    font-size: var(--texto-display);
+    line-height: var(--entrelinha-display);
+    letter-spacing: var(--tracking-display);
+}
+
+.encerramento .palco__sub {
+    opacity: 1;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    padding-block: var(--espaco-64) var(--espaco-32);
+    background: var(--obsidiana);
+    color: var(--luz);
+    font-size: 0.875rem;
+    border-top: 1px solid var(--linha-escura);
+}
+
+.rodape__grade {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: var(--espaco-40);
+}
+
+.rodape__marca img {
+    width: min(100%, 220px);
+    height: auto;
+    margin-bottom: var(--espaco-16);
+}
+
+.rodape h2 {
+    margin-bottom: var(--espaco-12);
+    font-family: var(--fonte-corpo);
+    font-size: var(--texto-pequeno);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--luz-3);
+}
+
+.rodape ul {
+    display: grid;
+    gap: var(--espaco-8);
+}
+
+.rodape p,
+.rodape li {
+    color: var(--luz-2);
+}
+
+.rodape a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s, color 0.2s;
+}
+
+.rodape a:hover {
+    color: var(--luz);
+    text-decoration-color: currentColor;
+}
+
+.rodape address {
+    font-style: normal;
+}
+
+/* Sócios com a inscrição na OAB (Código de Ética e Disciplina da OAB, art. 44) */
+.rodape .rodape__socios {
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-12);
+}
+
+.rodape__legal {
+    display: grid;
+    gap: var(--espaco-8);
+    margin-top: var(--espaco-48);
+    padding-top: var(--espaco-24);
+    border-top: 1px solid var(--linha-escura);
+    font-size: var(--texto-legenda);
+    color: var(--luz-3);
+}
+
+.rodape__legal p {
+    color: var(--luz-3);
+}
+
+/* Página de acesso: tela cheia, sem cabeçalho fixo */
+.sem-cabecalho .conteudo-publico {
+    padding-top: 0;
+}
+
+.pagina-erro .botao {
+    margin-top: var(--espaco-8);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 880px) {
+    .anima .trilho {
+        height: var(--altura-trilho-movel);
+    }
+
+    .palco--filme {
+        padding-top: calc(var(--altura-cabecalho) + 1.25rem);
+    }
+
+    .anima .palco--filme {
+        min-height: 600px;
+    }
+
+    /* No celular o painel fica em pé, perto do 9:16 do vídeo vertical: ao crescer até cobrir a tela alta,
+       o recorte do vídeo continua pequeno e o monograma do fim aparece inteiro. */
+    .filme {
+        width: min(58vw, 340px);
+        height: min(48svh, 600px);
+        margin-top: var(--espaco-24);
+    }
+
+    .filme__video {
+        object-position: 50% calc(42% - 34% * var(--p));
+    }
+
+    /* No celular as manchetes ocupam a metade de baixo da tela: o véu escurece mais alto que no desktop.
+       Medido no pior pixel atrás do rótulo, do título e do detalhe (ciclo 9 da auditoria). */
+    .filme__veu {
+        background: linear-gradient(to top, rgba(var(--obsidiana-rgb), 0.94) 0%, rgba(var(--obsidiana-rgb), 0.8) 38%,
+                rgba(var(--obsidiana-rgb), 0.5) 58%, rgba(var(--obsidiana-rgb), 0.12) 80%, transparent 100%),
+            linear-gradient(to bottom, rgba(var(--obsidiana-rgb), 0.85) 0%, transparent 22%),
+            rgba(var(--obsidiana-rgb), var(--veu-filme));
+    }
+
+    /* Topo das páginas internas: no celular o texto ocupa a largura toda e, sobre a foto, caía a 2,5:1
+       (Artigos). A foto sai de trás do texto e vira uma faixa acima dele, inteira; o texto fica no palco escuro. */
+    .palco--com-foto .palco__foto {
+        position: relative;
+        display: block;
+        height: min(56vw, 360px);
+        overflow: hidden;
+    }
+
+    .palco--com-foto .palco__foto img {
+        transform: none;
+    }
+
+    .palco--com-foto .palco__foto::after {
+        background: linear-gradient(to top, var(--obsidiana) 0%, rgba(var(--obsidiana-rgb), 0) 42%),
+            linear-gradient(to bottom, rgba(var(--obsidiana-rgb), 0.45) 0%, transparent 28%);
+    }
+
+    .palco--com-foto .palco__cena {
+        padding-top: var(--espaco-16);
+    }
+
+    .ato--filme {
+        padding-bottom: clamp(5.5rem, 14vh, 8rem);
+    }
+
+    .ato__base {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--espaco-24);
+    }
+
+    .manchete__titulo {
+        font-size: clamp(2.75rem, 13vw, 5rem);
+    }
+
+    .manchete__detalhe {
+        max-width: 34ch;
+        font-size: 1rem;
+    }
+
+    .medidor {
+        grid-template-columns: 1px auto;
+        min-height: 72px;
+    }
+
+    .medidor__rotulo {
+        display: none;
+    }
+
+    .numeros {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .numero,
+    .numero:first-child {
+        padding: var(--espaco-24) 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--linha-escura);
+    }
+
+    .indice {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .socios,
+    .contato {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .duas-colunas,
+    .duas-colunas--invertida {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .area,
+    .linha-evento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--espaco-8);
+    }
+
+    .canal {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--espaco-4);
+    }
+
+    .rodape__grade {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .rodape__marca {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .rodape__grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .palco__acoes {
+        width: 100%;
+    }
+
+    .palco__acoes .botao {
+        flex: 1 1 100%;
+    }
+
+    .indice__rodape .botao {
+        width: 100%;
+    }
+}
+
+/* Toque: links do rodapé, dos canais de contato e "Ler no site oficial" com área de toque de cerca de 40 px
+   (tinham 17 a 20 px de altura). O padding vertical dos links em linha aumenta a área sem mudar o layout. */
+@media (max-width: 880px), (pointer: coarse) {
+    .rodape ul {
+        gap: 0;
+    }
+
+    .rodape li a {
+        display: inline-block;
+        padding-block: var(--espaco-10);
+    }
+
+    .canal dd a {
+        padding-block: var(--espaco-10);
+    }
+
+    .link-seta {
+        padding-block: var(--espaco-10);
+        margin-block: calc(-1 * var(--espaco-10));
+    }
+}
+
+/* Telas baixas (celular deitado): o palco fixo seria mais alto que a janela; deixa o trilho rolar normalmente */
+@media (max-height: 480px) {
+    .anima .trilho {
+        height: auto;
+    }
+
+    .anima .palco--filme {
+        position: relative;
+        height: auto;
+        min-height: 0;
+    }
+
+    .anima .ato--filme,
+    .anima .medidor {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .palco__linha > span,
+    .ato--abertura .palco__sub,
+    .ato--abertura .palco__acoes {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .particula,
+    .abertura {
+        display: none;
+    }
+
+    .filme,
+    .palco__titulo,
+    .palco__monograma,
+    .manchete,
+    .manchete__linha > span,
+    .manchete__rotulo,
+    .manchete__detalhe {
+        transition: none;
+    }
+}
+
+/* ---------- Complementos ---------- */
+.palco__sub--fixo {
+    opacity: 1;
+    animation: none;
+}
+
+/* A cena das páginas internas fica dentro de .contentor; a da Home usa o padding do próprio palco */
+.palco--pagina .palco__cena {
+    padding-inline: 0;
+}
