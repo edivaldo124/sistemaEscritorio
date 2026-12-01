@@ -74,7 +74,7 @@
 | Imagens e vídeo | Nenhuma imagem quebrada. Cada página tem a sua imagem gerada com IA, e o vídeo carrega nas duas orientações. |
 | Hero e parallax | A rolagem controla o vídeo nos dois sentidos (ciclo 3). |
 | Responsividade | Nenhuma rolagem lateral em 1440 e 390 px. As manchetes ficam em 2 linhas até 360 px, e o contraste está acima do mínimo. |
-| Bugs e acabamento | Nenhum erro de console. A manchete em três linhas foi corrigida (ciclo 4). |
+| Bugs e acabamento | Nenhum erro de console. A manchete em três linhas foi corrigida (ciclo 4), e o reflexo branco na medalha 3D também (ciclo 6). |
 
 ## Pendências
 
@@ -96,12 +96,28 @@
 - **TESTAR de novo:** depois desse deploy, o rodapé publicado não mostra mais o link, e `/login` continua 404. O subdomínio https://mfv.edivaldodev.online aponta para o mesmo serviço do Render.
 - **DECIDIR:** mantido.
 
+## Ciclo 6 (01/12) — Medalha 3D na chamada final
+
+- **OBSERVAR:** o topo da Home tem bastante movimento (abertura, vídeo controlado pela rolagem, partículas), mas a chamada final "Fale com a MFV." era estática. No celular, as seções depois do vídeo não tinham nenhum movimento, porque a inclinação das fotos depende do mouse.
+- **IDENTIFICAR:** faltava um elemento vivo no fecho da página, ligado à marca e não decorativo por acaso.
+- **CORRIGIR (prompt):** "coloque alguma coisa se mexendo", com as skills de vídeo na rolagem e de 3D. Entre as opções apresentadas (medalha com o monograma, faixa de áreas correndo, seções entrando ao rolar), foi escolhida a medalha. Entre os níveis de 3D (só CSS, sem peso novo, ou Three.js, com cerca de 150 KB), foi escolhido o Three.js. A medalha está descrita no [design-system-a2.md](design-system-a2.md).
+- **TESTAR (local, Chromium com Playwright em 1366 × 860, 390 × 844 e com movimento reduzido):**
+  - Nenhum erro de console. O script da medalha não é baixado antes de rolar até perto da seção.
+  - A medalha aparece inteira, sem cobrir o título nem os botões. No celular ela tem 176 px; no computador, 272 px.
+  - Seis quadros seguidos do giro conferidos: o verso mostra o monograma no sentido certo (não espelhado), e de perfil aparece o aro.
+  - Com movimento reduzido, a medalha fica parada, num ângulo que mostra o relevo.
+  - Testes do projeto: 66 passaram.
+- **Problema achado no teste e corrigido:** em alguns ângulos o mármore mostrava uma mancha branca grande, o reflexo do verniz. O verniz ficou mais fraco e mais fosco, e o fundo do mármore um tom mais escuro. Nos quadros seguintes a mancha não voltou.
+- **TESTAR no site publicado** (commit `d774fb0`, no ar em cerca de 80 s): o mesmo teste em https://mfv.edivaldodev.online nas três situações. Nenhum erro de console, a medalha pronta em todas, e o script só é pedido depois da rolagem. Ele chega com compressão brotli: 152 KB transferidos.
+- **DECIDIR:** mantido.
+
 ## Conclusão
 
 A A2 cumpre o guia:
 - O site evoluiu sem perder páginas: as 5 páginas da A1 continuam, mais Termos e Privacidade.
 - A Home foi reescrita para comunicar valor, e cada página tem uma imagem nova gerada com IA.
 - O vídeo da hero tem 7,8 s e é controlado pela rolagem nos dois sentidos, no computador e no celular.
+- A chamada final ganhou uma medalha 3D com o monograma, que só é carregada quando a seção se aproxima.
 - A identidade visual é uma só em todas as páginas.
 - O site publicado no Render passou nos mesmos testes do site local.
 

@@ -16,7 +16,7 @@ A Home da A1 descrevia características: "Advocacia em Sousa, Paraíba", "Para e
 | Manchete 2 | Onde estamos · No centro de Sousa. · (endereço e horário) | **Pessoas · Um caminho para o seu caso.** · Trabalho, consumo, família, saúde ou previdência: o escritório orienta e, quando preciso, atua na Justiça. | Fala com a pessoa física: *perceber* que o problema dela tem nome e lugar aqui. As cinco áreas são as que o escritório destaca. |
 | Manchete 3 | Contato · Fale com o escritório. · (canais) | **Atendimento · Perto de você, em Sousa.** · Rua Lafaiete Píres Ferreira, 35, Centro. Presencial ou por telefone, de segunda a sexta-feira, das 07h30 às 12h00 e das 13h30 às 18h00. | Proximidade como benefício. O endereço e o horário viram a prova. |
 | Seta do trilho | Falar pelo WhatsApp | **Sem mudança** | O visitante pode *fazer* contato a qualquer momento do vídeo. |
-| Chamada final | Fale com a MFV. · (dois botões) | **Fale com a MFV.** · **Conte o seu caso. A conversa pode começar agora, pelo WhatsApp.** · Falar pelo WhatsApp · Solicitar consulta | O fecho baixa a barreira do primeiro contato, e a imagem nova da sala pronta para receber reforça o convite. |
+| Chamada final | Fale com a MFV. · (dois botões) | **Fale com a MFV.** · **Conte o seu caso. A conversa pode começar agora, pelo WhatsApp.** · Falar pelo WhatsApp · Solicitar consulta | O fecho baixa a barreira do primeiro contato, e a imagem nova da sala pronta para receber reforça o convite. A medalha 3D com o monograma, acima do título, assina o fecho com a marca; ela não tem texto, então nada muda no conteúdo. |
 
 Seções da Home revistas e **mantidas** (já cumpriam a finalidade):
 

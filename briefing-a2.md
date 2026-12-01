@@ -48,3 +48,4 @@ A publicidade na advocacia tem de ser informativa, discreta e sóbria (Código d
 
 - Vídeo da hero controlado pela rolagem, da fachada até o monograma ([video-a2.md](video-a2.md)).
 - Uma imagem nova gerada com IA para cada página, a partir das fotos reais da fachada e da sala de reuniões ([imagens-a2.md](imagens-a2.md)).
+- Medalha 3D com o monograma dourado, girando devagar na chamada final da Home. Ela fecha a página no mesmo objeto em que o vídeo termina ([design-system-a2.md](design-system-a2.md)).
