@@ -68,7 +68,7 @@
 
 | O que verificar | Resultado |
 |---|---|
-| Navegação | Menu, links, CTAs e botões funcionam nas 7 páginas. Os 10 links internos respondem, e os externos (WhatsApp, mapa, redes, site oficial) abrem em outra aba. |
+| Navegação | Menu, links, CTAs e botões funcionam nas 7 páginas. Os links internos respondem, menos o "Área restrita da equipe" no site publicado (pendência 4). Os externos (WhatsApp, mapa, redes, site oficial) abrem em outra aba. |
 | Conteúdo | Textos revistos em todas as páginas. A Home foi reescrita com foco em benefício ([conteudo-a2.md](conteudo-a2.md)). Nenhum fato inventado, nenhuma promessa de resultado. |
 | Coerência visual | Mesma paleta, fontes, botões e tratamento de imagem em todas as páginas ([design-system-a2.md](design-system-a2.md)). |
 | Imagens e vídeo | Nenhuma imagem quebrada. Cada página tem a sua imagem gerada com IA, e o vídeo carrega nas duas orientações. |
@@ -81,7 +81,27 @@
 1. **MP4 original do Flow:** o vídeo do site é o do Flow recodificado para a busca nos dois sentidos. O arquivo baixado sem recodificação ainda falta no repositório ([video-a2.md](video-a2.md)).
 2. **Design System do professor:** falta indicar quais dos arquivos `design_system1.html` a `design_system6.html` foram usados ([design-system-a2.md](design-system-a2.md)).
 3. **Da A1, ainda abertas:** a autorização do escritório para as imagens e a confirmação do telefone ([auditoria.md](auditoria.md), seção 5).
+4. **Link "Área restrita da equipe" no rodapé do site publicado:** responde 404 (ciclo 5). Sai com o commit do trabalho de segurança do sistema interno.
+
+## Ciclo 5 (01/12) — Site publicado no Render
+
+- **OBSERVAR:** depois do push (commit `5a9a182`), o Render publicou o deploy em cerca de 1 minuto. A mesma auditoria do navegador rodou em https://mfv-advocacia.onrender.com. Cada página abriu num contexto novo do navegador, sem cookies nem cache, o equivalente à janela anônima pedida na etapa 7.
+- **TESTAR:**
+  - 7 páginas × 2 larguras: nenhum erro de console, nenhuma rolagem lateral, nenhuma imagem quebrada e um `h1` por página.
+  - O texto novo da Home e as imagens novas (`inicio-consulta.webp`, `frame-inicial.jpg`) respondem 200 no endereço publicado.
+  - Vídeo no site publicado. Computador: 0 → 1,90 → 3,92 → 5,87 → 7,78 s ao descer e 7,78 → 5,89 → 3,94 → 1,97 → 0,05 s ao subir. Celular: 0 → 1,94 → 3,91 → 5,86 → 7,78 → 5,89 → 3,92 → 1,98 → 0,01 s.
+  - O sistema interno continua fechado: `/login`, `/painel` e `/api/*` respondem 404.
+- **IDENTIFICAR:** dos 11 links internos, 1 está quebrado. O link "Área restrita da equipe", no rodapé, leva a `/login`, que responde 404 porque a hospedagem só serve o site público. Vem da A1 e não da mudança da A2. Localmente o link não aparecia, porque a correção já está pronta em outra frente de trabalho.
+- **CORRIGIR:** a correção é mostrar o link só quando o sistema interno estiver ligado. Ela está no trabalho de segurança do sistema interno, ainda sem commit, e entra no ar com ele.
+- **DECIDIR:** mantido. O link do rodapé fica como pendência 4.
 
 ## Conclusão
 
-**[Preenchido depois da publicação: ciclo 5.]**
+A A2 cumpre o guia:
+- O site evoluiu sem perder páginas: as 5 páginas da A1 continuam, mais Termos e Privacidade.
+- A Home foi reescrita para comunicar valor, e cada página tem uma imagem nova gerada com IA.
+- O vídeo da hero tem 7,8 s e é controlado pela rolagem nos dois sentidos, no computador e no celular.
+- A identidade visual é uma só em todas as páginas.
+- O site publicado no Render passou nos mesmos testes do site local.
+
+Ficam as quatro pendências acima. Nenhuma impede a navegação.
