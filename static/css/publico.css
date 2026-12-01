@@ -1289,6 +1289,39 @@ html.abertura-pendente:has(.abertura):not(.pronto) {
     opacity: 1;
 }
 
+/* Medalha 3D da Home (fontes-js/medalha-3d.js): o canvas entra por cima do monograma plano e o substitui quando
+   a primeira imagem sai (.medalha--pronta). Sem WebGL ou sem JavaScript, fica só o plano. */
+.medalha {
+    position: relative;
+    width: clamp(176px, 30vw, 272px);
+    aspect-ratio: 1;
+    margin-bottom: calc(var(--espaco-32) * -0.5);
+}
+
+.medalha__plano {
+    position: absolute;
+    inset: 24% 18%;
+    transition: opacity 0.6s var(--ease-saida);
+}
+
+.medalha canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-saida);
+}
+
+.medalha--pronta canvas {
+    opacity: 1;
+}
+
+.medalha--pronta .medalha__plano {
+    opacity: 0;
+}
+
 /* ---------- Rodapé ---------- */
 .rodape {
     padding-block: var(--espaco-64) var(--espaco-32);

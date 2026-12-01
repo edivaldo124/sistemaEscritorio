@@ -154,7 +154,12 @@
     </picture>
     <div class="contentor">
         <div class="encerramento">
-            <div class="encerramento__monograma monograma" aria-hidden="true"></div>
+            {#- Medalha 3D (Three.js): o monograma em ouro sobre mármore preto, girando. static/js/site.js pede o
+                script só quando a seção chega perto da tela; até lá, sem WebGL ou sem JavaScript, fica o monograma
+                plano. Fonte em fontes-js/medalha-3d.js (npm run build:medalha). Decorativa: aria-hidden. -#}
+            <div class="medalha" data-medalha data-medalha-src="{{ url_for('static', filename='js/medalha-3d.min.js') }}" aria-hidden="true">
+                <span class="medalha__plano monograma"></span>
+            </div>
             <h2 class="encerramento__titulo" id="chamada-final">Fale com a MFV.</h2>
             <p class="palco__sub">Conte o seu caso. A conversa pode começar agora, pelo WhatsApp.</p>
             <div class="acoes-linha">

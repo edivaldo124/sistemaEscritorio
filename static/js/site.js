@@ -342,6 +342,25 @@
     });
   }
 
+  // 8b. Medalha 3D da seção final da Home: o script do Three.js (~150 KB comprimido) só é pedido quando a seção
+  //     chega perto da tela. É um <script> comum de 'self' (a CSP não precisa mudar); se falhar, o monograma
+  //     plano que está dentro do elemento continua no lugar.
+  const medalha = document.querySelector("[data-medalha]");
+  if (medalha && medalha.dataset.medalhaSrc && "IntersectionObserver" in window) {
+    const vigia = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        vigia.disconnect();
+        const script = document.createElement("script");
+        script.src = medalha.dataset.medalhaSrc;
+        script.async = true;
+        document.head.append(script);
+      },
+      { rootMargin: "600px 0px" }
+    );
+    vigia.observe(medalha);
+  }
+
   // 9. (Os números da Home contavam de zero ao entrar na tela; desde o ciclo 9 da auditoria ficam parados no valor
   //    final: durante a contagem a página mostrava anos e áreas que o escritório nunca informou.)
 
