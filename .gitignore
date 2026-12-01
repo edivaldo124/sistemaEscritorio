@@ -62,6 +62,8 @@ playwright/.cache/
 # =============================================================
 graphify-out/
 .claude/settings.local.json
+# Relatórios do Strix (pentest): repositório público, relatório de segurança não entra
+strix_runs/
 
 # =============================================================
 # IDE e sistema operacional

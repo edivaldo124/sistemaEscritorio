@@ -1,6 +1,5 @@
 import NextAuth, { type NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { ensureInstitutionalUsers, prisma } from "@/lib/prisma";
 
 const authOptions: NextAuthOptions = {
   session: {
@@ -16,23 +15,10 @@ const authOptions: NextAuthOptions = {
         email: { label: "E-mail Institucional", type: "email" },
         oabOuCodigo: { label: "Inscrição OAB/PB ou Código de Acesso", type: "password" },
       },
-      async authorize(credentials) {
-        await ensureInstitutionalUsers();
-        if (!credentials?.email) return null;
-
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email.trim().toLowerCase() },
-        });
-
-        if (!user || !user.ativo) return null;
-
-        return {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          oab: user.oab,
-        };
+      // Login desativado: esta interface Next é legada e aceitava qualquer e-mail cadastrado, sem senha.
+      // O acesso ao sistema interno é pelo Flask (servidor.py), com senha por usuário.
+      async authorize() {
+        return null;
       },
     }),
   ],

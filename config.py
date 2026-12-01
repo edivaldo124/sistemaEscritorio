@@ -10,32 +10,30 @@ import os
 from pathlib import Path
 
 from backend.config import (
-    ACCESS_PIN,
     BACKEND_HOST,
     BACKEND_PORT,
     BASE_DIR,
     DEFAULT_SQLITE_PATH,
     FIRM_DATA,
     INSTITUTIONAL_USERS_SEED,
-    SECRET_KEY,
+    cookie_seguro,
     get_database_url,
+    sistema_interno_ligado,
 )
 
 DATABASE_URL = os.environ.get("DATABASE_URL") or get_database_url()
-COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").strip().lower() == "true"
 ESCRITORIO_FUSO = os.environ.get("ESCRITORIO_FUSO", "America/Recife")
 
 __all__ = [
-    "ACCESS_PIN",
     "BACKEND_HOST",
     "BACKEND_PORT",
     "BASE_DIR",
-    "COOKIE_SECURE",
     "DATABASE_URL",
     "DEFAULT_SQLITE_PATH",
     "ESCRITORIO_FUSO",
     "FIRM_DATA",
     "INSTITUTIONAL_USERS_SEED",
-    "SECRET_KEY",
+    "cookie_seguro",
     "get_database_url",
+    "sistema_interno_ligado",
 ]

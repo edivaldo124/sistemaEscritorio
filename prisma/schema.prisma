@@ -18,6 +18,8 @@ model User {
   telefone      String?
   ativo         Boolean         @default(true)
   createdAt     DateTime        @default(now())
+  senhaHash     String? // hash da senha, gravado pelo backend Python (flask definir-senha)
+  sessaoVersao  Int             @default(0) // sobe no logout e na troca de senha
   processos     LegalProcess[]
   eventos       CalendarEvent[]
   mensagens     InternalMessage[]

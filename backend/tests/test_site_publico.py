@@ -18,8 +18,8 @@ from urllib.parse import urlparse
 
 from backend.config import get_database_url
 from backend.database import get_engine
+from backend.tests.apoio import AMBIENTE_SISTEMA_INTERNO, ambiente_limpo, criar_app
 from servicos.conteudo_publico import MANCHETES_INICIO
-from servidor import criar_aplicacao
 
 PAGINAS_PUBLICAS = ["/", "/inicio", "/areas-de-atuacao", "/escritorio", "/artigos", "/contato", "/termos", "/privacidade"]
 PAGINAS_DE_CONTEUDO = ["/", "/areas-de-atuacao", "/escritorio", "/artigos", "/contato"]
@@ -42,7 +42,7 @@ class _ColetorDeLinks(HTMLParser):
 class SitePublicoTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.db_fd, self.db_path = tempfile.mkstemp(suffix=".db")
-        self.app = criar_aplicacao(f"sqlite:///{self.db_path}")
+        self.app = criar_app(self.db_path)
         self.client = self.app.test_client()
 
     def tearDown(self) -> None:
@@ -64,9 +64,8 @@ class SitePublicoTestCase(unittest.TestCase):
                     self.assertIn(f'href="{destino}"', html)
                 self.assertIn("<footer", html)
 
-    def test_modo_publico_serve_so_o_site_e_bloqueia_o_sistema_interno(self) -> None:
-        with mock.patch.dict(os.environ, {"MODO_PUBLICO": "true"}):
-            cliente = criar_aplicacao(f"sqlite:///{self.db_path}").test_client()
+    def test_sem_sistema_interno_serve_so_o_site_e_bloqueia_o_resto(self) -> None:
+        cliente = self.client  # padrão: SISTEMA_INTERNO não definida
         for rota in PAGINAS_PUBLICAS:
             with self.subTest(rota=rota):
                 self.assertEqual(cliente.get(rota).status_code, 200)
@@ -76,14 +75,15 @@ class SitePublicoTestCase(unittest.TestCase):
                 self.assertEqual(cliente.get(rota).status_code, 404)
         resposta = cliente.get("/api/clientes", headers={"X-MFV-Role": "SOCIO"})
         self.assertEqual(resposta.status_code, 404)
-        self.assertEqual(cliente.post("/api/auth/login", json={"email": "barbara@mfv.adv.br", "pin": "19571"}).status_code, 404)
+        self.assertEqual(cliente.post("/api/auth/login", json={"email": "barbara@mfv.adv.br", "senha": "19571"}).status_code, 404)
 
     def test_na_vercel_sem_variaveis_o_sistema_interno_fica_fechado(self) -> None:
-        with mock.patch.dict(os.environ, {"VERCEL": "1"}):
-            for nome in ("MODO_PUBLICO", "PYTHON_DATABASE_URL", "DATABASE_URL"):
-                os.environ.pop(nome, None)
+        ambiente = ambiente_limpo(VERCEL="1")
+        for nome in ("PYTHON_DATABASE_URL", "DATABASE_URL"):
+            ambiente.pop(nome, None)
+        with mock.patch.dict(os.environ, ambiente, clear=True):
             self.assertEqual(get_database_url(), "sqlite:////tmp/mfv.db")
-            cliente = criar_aplicacao(f"sqlite:///{self.db_path}").test_client()
+        cliente = criar_app(self.db_path, VERCEL="1").test_client()
         self.assertEqual(cliente.get("/").status_code, 200)
         for rota in ("/api/clientes", "/login", "/painel"):
             with self.subTest(rota=rota):
@@ -135,6 +135,7 @@ class SitePublicoTestCase(unittest.TestCase):
                 self.assertNotIn(termo, texto, f"{termo!r} em {rota}")
 
     def test_login_nao_traz_credenciais_preenchidas(self) -> None:
+        self.client = criar_app(self.db_path, **AMBIENTE_SISTEMA_INTERNO).test_client()
         html = self._html("/login")
         self.assertNotIn("19.571", html)
         self.assertNotIn("barbara@mfv.adv.br", html)

@@ -18,13 +18,14 @@
             <div class="mensagem-item mensagem-item--erro" role="alert">{{ erro }}</div>
             {% endif %}
             <form method="post" action="{{ url_for('auth.pagina_login') }}" class="formulario">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <label class="campo">
                     <span>E-mail institucional</span>
                     <input type="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="username" required>
                 </label>
                 <label class="campo">
-                    <span>PIN ou inscrição na OAB/PB</span>
-                    <input type="password" name="pin" autocomplete="current-password" required>
+                    <span>Senha</span>
+                    <input type="password" name="senha" autocomplete="current-password" maxlength="128" required>
                 </label>
                 <button type="submit" class="botao botao--primario">Entrar</button>
             </form>

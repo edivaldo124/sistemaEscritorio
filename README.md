@@ -68,11 +68,14 @@ Fontes: site oficial, cadastro público de CNPJ, Diário Eletrônico da OAB e Di
 ```bash
 pip install -r requirements.txt
 
-# Site e sistema (http://127.0.0.1:5000). Para não tocar em prisma/dev.db, use um banco de teste:
+# Só o site público (o padrão, como na hospedagem): o sistema interno responde 404
 PYTHON_DATABASE_URL=sqlite:////tmp/mfv-teste.db python3 -m flask --app servidor run
 
-# Só o site público (como na hospedagem): o sistema interno responde 404
-MODO_PUBLICO=true PYTHON_DATABASE_URL=sqlite:////tmp/mfv-teste.db python3 -m flask --app servidor run
+# Site e sistema interno (http://127.0.0.1:5000). Exige uma chave própria de pelo menos 32 caracteres:
+export PYTHON_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+export SISTEMA_INTERNO=true PYTHON_DATABASE_URL=sqlite:////tmp/mfv-teste.db
+python3 -m flask --app servidor definir-senha barbara@mfv.adv.br   # pede a senha sem mostrar na tela
+python3 -m flask --app servidor run
 
 # Testes
 python3 -m unittest discover -s backend/tests -v
@@ -81,6 +84,6 @@ npx jest --watchAll=false
 
 ## Observações importantes
 
-- A **área interna abre sem login** (quem não está autenticado é tratado como sócia administradora). Não hospede com dados reais sem corrigir; na hospedagem use `MODO_PUBLICO=true`. Veja a seção 5 de [auditoria.md](auditoria.md).
-- As pastas `app/`, `components/`, `lib/` e `prisma/` são uma interface alternativa em Next.js, **não redesenhada** e com dados anteriores à correção.
+- O **sistema interno fica desligado por padrão**. Ele só liga com `SISTEMA_INTERNO=true` e uma `PYTHON_SECRET_KEY` própria; cada usuário entra com a própria senha (mínimo de 8 caracteres, sem as senhas mais comuns), cadastrada por `flask --app servidor definir-senha <email>`. Ainda não hospede com dados reais: o banco da Vercel fica em `/tmp` e é apagado. Veja a pendência 6 em [auditoria.md](auditoria.md).
+- As pastas `app/`, `components/`, `lib/` e `prisma/` são uma interface alternativa em Next.js, **não redesenhada** e com dados anteriores à correção. O login dela está desligado (aceitava qualquer e-mail sem senha) e ela não funciona com o backend corrigido.
 - O site não usa cookies de rastreamento, análise de audiência nem fontes de terceiros.

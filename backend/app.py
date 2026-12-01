@@ -6,22 +6,31 @@ Sousa - PB | CNPJ 22.233.391/0001-27
 
 from __future__ import annotations
 
-import platform
-from typing import Any, Dict, List, Optional, Tuple
+import secrets
+from typing import Any, Dict, List, Optional
 
-from flask import Flask, Response, jsonify, request
+from flask import Flask, Response, g, jsonify, request
 from pydantic import ValidationError
 from sqlalchemy import desc, func, or_, select
 
 from backend.auth import (
     attach_session_cookie,
+    auditoria,
     authenticate_credentials,
     clear_session_cookie,
-    create_session_token,
+    encerrar_sessao,
+    ip_do_cliente,
     require_role,
     resolve_current_user,
 )
-from backend.config import BACKEND_HOST, BACKEND_PORT, FIRM_DATA, SECRET_KEY
+from backend.config import (
+    BACKEND_HOST,
+    BACKEND_PORT,
+    FIRM_DATA,
+    chave_secreta_configurada,
+    cookie_seguro,
+    em_hospedagem,
+)
 from backend.database import configure_database, ensure_institutional_users, session_scope
 from backend.models import (
     CalendarEvent,
@@ -51,6 +60,20 @@ from backend.schemas import (
 )
 
 
+# Os templates não têm script, estilo inline nem recurso de terceiros. O formulário de contato
+# abre o WhatsApp (form-action) quando o JavaScript está desligado.
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; "
+    "font-src 'self'; connect-src 'self'; form-action 'self' https://api.whatsapp.com; "
+    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+)
+METODOS_QUE_ALTERAM = {"POST", "PUT", "PATCH", "DELETE"}
+
+
+def _rotulo_do_usuario(usuario: Dict[str, Any]) -> str:
+    return f"{usuario['name']} ({usuario['oab']})" if usuario.get("oab") else usuario["name"]
+
+
 def _format_validation_error(err: ValidationError) -> Dict[str, Any]:
     details = []
     for item in err.errors():
@@ -65,8 +88,14 @@ def _format_validation_error(err: ValidationError) -> Dict[str, Any]:
 
 def create_app(database_url: Optional[str] = None) -> Flask:
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = SECRET_KEY
+    # Sem PYTHON_SECRET_KEY a chave é aleatória a cada início: serve ao site público, que não
+    # depende de sessão. servidor.py recusa ligar o sistema interno sem uma chave definida.
+    app.config["SECRET_KEY"] = chave_secreta_configurada() or secrets.token_hex(32)
+    app.config["SESSION_COOKIE_SECURE"] = cookie_seguro()
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.config["JSON_AS_ASCII"] = False
+    enviar_hsts = em_hospedagem()
 
     configure_database(database_url)
 
@@ -74,54 +103,37 @@ def create_app(database_url: Optional[str] = None) -> Flask:
         ensure_institutional_users(session)
 
     @app.after_request
-    def apply_security_and_cors_headers(response: Response) -> Response:
-        origin = request.headers.get("Origin", "http://localhost:3000")
-        allowed_origins = {
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-            "http://localhost:5000",
-            "http://127.0.0.1:5000",
-        }
-        response.headers["Access-Control-Allow-Origin"] = (
-            origin if origin in allowed_origins else "http://localhost:3000"
-        )
-        response.headers["Access-Control-Allow-Credentials"] = "true"
-        response.headers["Access-Control-Allow-Headers"] = (
-            "Content-Type, Authorization, X-MFV-Role, X-MFV-User-Email, X-MFV-User-Name, X-MFV-User-Id, X-MFV-User-Oab"
-        )
-        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PATCH, PUT, DELETE, OPTIONS"
-        # Cabeçalhos de segurança OWASP ASVS 5.0
+    def apply_security_headers(response: Response) -> Response:
+        # Sem CORS: o site e a API têm a mesma origem, e o app Next legado chamava o Python pelo servidor.
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        response.headers["X-Powered-By-Backend"] = "Python-Flask-SQLAlchemy-MFV"
+        response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
+        if enviar_hsts:
+            response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+        # Trilha de auditoria das alterações (login e logout são registrados em backend/auth.py).
+        if (
+            request.method in METODOS_QUE_ALTERAM
+            and request.path.startswith("/api/")
+            and not request.path.startswith("/api/auth/")
+        ):
+            usuario = g.get("current_user")
+            auditoria.info(
+                "api metodo=%s caminho=%r status=%s email=%r",
+                request.method,
+                request.path,
+                response.status_code,
+                usuario["email"] if usuario else None,
+            )
         return response
-
-    @app.route("/api/<path:_any>", methods=["OPTIONS"])
-    def handle_preflight(_any: str) -> Tuple[str, int]:
-        return "", 204
 
     # =========================================================================
     # HEALTH & DADOS INSTITUCIONAIS (MFV ADVOCACIA — SOUSA/PB)
     # =========================================================================
     @app.get("/api/health")
     def healthcheck() -> Any:
-        with session_scope() as session:
-            ensure_institutional_users(session)
-            total_users = session.scalar(select(func.count(User.id))) or 0
-        return jsonify(
-            {
-                "status": "ok",
-                "backend": "python",
-                "framework": "Flask + SQLAlchemy 2.0 + Pydantic v2",
-                "pythonVersion": platform.python_version(),
-                "escritorio": FIRM_DATA["razaoSocial"],
-                "nomeFantasia": FIRM_DATA["nomeFantasia"],
-                "cnpj": FIRM_DATA["cnpj"],
-                "comarcaSede": "Sousa - PB",
-                "usuariosInstitucionaisAtivos": total_users,
-            }
-        )
+        # Só o estado: versões e contagem de usuários não são públicas.
+        return jsonify({"status": "ok"})
 
     @app.get("/api/institucional")
     def get_institucional() -> Any:
@@ -137,36 +149,32 @@ def create_app(database_url: Optional[str] = None) -> Flask:
         except ValidationError as exc:
             return jsonify(_format_validation_error(exc)), 400
 
-        user_dict, error_msg = authenticate_credentials(payload.email, payload.pin)
-        if error_msg or user_dict is None:
-            return jsonify({"error": error_msg or "Falha de autenticação."}), 401
+        resultado = authenticate_credentials(payload.email, payload.senha, ip_do_cliente(request))
+        if resultado.erro or resultado.token is None:
+            return jsonify({"error": resultado.erro}), resultado.status
 
-        token = create_session_token(user_dict)
-        resp = jsonify(
-            {
-                "authenticated": True,
-                "backend": "python",
-                "user": user_dict,
-                "token": token,
-            }
-        )
-        return attach_session_cookie(resp, token), 200
+        # O token vai só no cookie HttpOnly, nunca no corpo: um XSS não consegue lê-lo.
+        resp = jsonify({"authenticated": True, "backend": "python", "user": resultado.usuario})
+        return attach_session_cookie(resp, resultado.token), 200
 
     @app.post("/api/auth/logout")
     def auth_logout() -> Any:
+        encerrar_sessao(request)
         resp = jsonify({"authenticated": False, "message": "Sessão encerrada com segurança."})
         return clear_session_cookie(resp), 200
 
     @app.get("/api/auth/me")
     def auth_me() -> Any:
         current = resolve_current_user(request)
+        if current is None:
+            return jsonify({"authenticated": False, "error": "Faça login para continuar."}), 401
         return jsonify({"authenticated": True, "backend": "python", "user": current})
 
     # =========================================================================
     # RESUMO EXECUTIVO & RELATÓRIOS (/api/resumo)
     # =========================================================================
     @app.get("/api/resumo")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def get_resumo() -> Any:
         with session_scope() as session:
             ensure_institutional_users(session)
@@ -267,7 +275,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
     # CLIENTES (/api/clientes & /api/clientes/<id>)
     # =========================================================================
     @app.get("/api/clientes")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def list_clientes() -> Any:
         q = (request.args.get("q") or "").strip()
         status = (request.args.get("status") or "").strip()
@@ -337,7 +345,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
             return jsonify(novo.to_dict()), 201
 
     @app.get("/api/clientes/<client_id>")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def get_cliente(client_id: str) -> Any:
         with session_scope() as session:
             cliente = session.get(Client, client_id)
@@ -379,7 +387,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
     # PROCESSOS JUDICIAIS & MOVIMENTAÇÕES (/api/processos)
     # =========================================================================
     @app.get("/api/processos")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def list_processos() -> Any:
         q = (request.args.get("q") or "").strip()
         status = (request.args.get("status") or "").strip()
@@ -499,7 +507,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
             return jsonify(novo_proc.to_dict(include_relations=True)), 201
 
     @app.get("/api/processos/<process_id>")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def get_processo(process_id: str) -> Any:
         with session_scope() as session:
             proc = session.get(LegalProcess, process_id)
@@ -559,7 +567,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
                 dataOcorrencia=payload.dataOcorrencia if payload.dataOcorrencia else utc_now(),
                 prazoFatal=payload.prazoFatal if payload.prazoFatal else None,
                 concluido=payload.concluido,
-                responsavelNome=payload.responsavelNome,
+                responsavelNome=_rotulo_do_usuario(g.current_user),
             )
             session.add(mov)
 
@@ -602,7 +610,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
     # AGENDA & PRAZOS JUDICIAIS (/api/agenda)
     # =========================================================================
     @app.get("/api/agenda")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def list_agenda() -> Any:
         status = (request.args.get("status") or "").strip()
         tipo = (request.args.get("tipo") or "").strip()
@@ -683,7 +691,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
     # DOCUMENTOS & TEMPLATES COM VERSIONAMENTO (/api/documentos)
     # =========================================================================
     @app.get("/api/documentos")
-    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE", "CLIENTE")
+    @require_role("SOCIO", "ADVOGADO", "ASSISTENTE")
     def list_documentos() -> Any:
         categoria = (request.args.get("categoria") or "").strip()
         client_id = (request.args.get("clientId") or "").strip()
@@ -736,7 +744,7 @@ def create_app(database_url: Optional[str] = None) -> Flask:
                 urlArquivo=payload.urlArquivo,
                 processId=payload.processId or None,
                 clientId=payload.clientId or None,
-                autorNome=payload.autorNome,
+                autorNome=_rotulo_do_usuario(g.current_user),
             )
             session.add(doc)
             session.flush()
@@ -788,9 +796,9 @@ def create_app(database_url: Optional[str] = None) -> Flask:
             msg = InternalMessage(
                 canal=payload.canal,
                 conteudo=payload.conteudo,
-                autorId=payload.autorId or None,
-                autorNome=payload.autorNome,
-                autorOab=payload.autorOab,
+                autorId=g.current_user["id"],
+                autorNome=g.current_user["name"],
+                autorOab=g.current_user.get("oab"),
                 processId=payload.processId or None,
                 fixada=payload.fixada,
             )

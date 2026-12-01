@@ -10,8 +10,6 @@
 
 <form class="formulario cartao" data-api="/api/chat" data-redirect="{{ url_for('chat.mural') }}">
     <input type="hidden" name="canal" value="GERAL">
-    <input type="hidden" name="autorNome" value="{{ usuario_logado.name if usuario_logado else 'Advogado Plantonista' }}">
-    <input type="hidden" name="autorOab" value="{{ (usuario_logado.oab if usuario_logado else '') or '' }}">
     <label class="campo"><span>Novo Despacho / Comunicado</span><textarea name="conteudo" rows="3" required></textarea></label>
     <button type="submit" class="botao botao--primario">Publicar no Mural</button>
 </form>

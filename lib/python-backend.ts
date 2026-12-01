@@ -48,12 +48,7 @@ export async function forwardToPythonBackend(
   const forwardedHeaders: Record<string, string> = {};
   const cookieHeader = request.headers.get("cookie");
   if (cookieHeader) forwardedHeaders["Cookie"] = cookieHeader;
-  const authHeader = request.headers.get("authorization");
-  if (authHeader) forwardedHeaders["Authorization"] = authHeader;
-  const roleHeader = request.headers.get("x-mfv-role");
-  if (roleHeader) forwardedHeaders["X-MFV-Role"] = roleHeader;
-  const emailHeader = request.headers.get("x-mfv-user-email");
-  if (emailHeader) forwardedHeaders["X-MFV-User-Email"] = emailHeader;
+  // Só o cookie de sessão identifica o usuário: o backend Python não aceita mais Bearer nem X-MFV-*.
   if (rawBody) forwardedHeaders["Content-Type"] = "application/json";
 
   // 1. Tenta servidor HTTP Python ativo em PYTHON_BACKEND_URL

@@ -8,7 +8,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from typing import Generator, Optional
 
-from sqlalchemy import create_engine, event, select
+from sqlalchemy import create_engine, event, inspect, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -38,7 +38,24 @@ def configure_database(database_url: Optional[str] = None) -> Engine:
         bind=_engine, autoflush=False, autocommit=False, expire_on_commit=False
     )
     Base.metadata.create_all(bind=_engine)
+    _garantir_colunas_de_acesso(_engine)
     return _engine
+
+
+def _garantir_colunas_de_acesso(engine: Engine) -> None:
+    """Acrescenta senhaHash e sessaoVersao à tabela User de bancos criados antes delas.
+
+    create_all não altera tabelas existentes (prisma/dev.db, Supabase). Colunas na própria User
+    herdam o RLS que a tabela já tem no Supabase; uma tabela nova nasceria sem ele.
+    """
+    existentes = {coluna["name"] for coluna in inspect(engine).get_columns("User")}
+    with engine.begin() as conexao:
+        if "senhaHash" not in existentes:
+            conexao.execute(text('ALTER TABLE "User" ADD COLUMN "senhaHash" VARCHAR'))
+        if "sessaoVersao" not in existentes:
+            conexao.execute(
+                text('ALTER TABLE "User" ADD COLUMN "sessaoVersao" INTEGER NOT NULL DEFAULT 0')
+            )
 
 
 def get_engine() -> Engine:

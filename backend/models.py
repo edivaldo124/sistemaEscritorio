@@ -115,6 +115,10 @@ class User(Base):
     telefone: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     ativo: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     createdAt: Mapped[datetime] = mapped_column(PrismaDateTime, default=utc_now, nullable=False)
+    # Hash (scrypt, Werkzeug) da senha. Vazio = conta sem senha, que não entra. Nunca vai para to_dict.
+    senhaHash: Mapped[Optional[str]] = mapped_column(String, nullable=True)
+    # Gravada no token de sessão; sair ou trocar a senha incrementa e invalida as sessões abertas.
+    sessaoVersao: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
 
     processos: Mapped[List["LegalProcess"]] = relationship(
         "LegalProcess", back_populates="advogado", lazy="selectin"

@@ -39,7 +39,9 @@
                     <li><a href="{{ escritorio.contatos.facebookUrl }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
                     <li><a href="{{ url_for('publico.termos') }}">Termos de uso</a></li>
                     <li><a href="{{ url_for('publico.privacidade') }}">Privacidade</a></li>
+                    {% if sistema_interno %}
                     <li><a href="{{ url_for('auth.pagina_login') }}">Área restrita da equipe</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </div>

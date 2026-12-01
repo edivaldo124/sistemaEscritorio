@@ -7,13 +7,13 @@ Monta a aplicação Flask completa da MFV Advocacia (Sousa - PB):
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from flask import Flask, abort, request
+from flask import Flask, abort, jsonify, redirect, request, url_for
 
 from backend.app import create_app as _create_api_app
+from backend.config import ENDERECO_DO_SITE, chave_secreta_configurada, sistema_interno_ligado
 from blueprints import (
     admin_bp,
     agenda_bp,
@@ -37,6 +37,7 @@ from modelos import (  # noqa: F401
     User,
 )
 from servicos.autenticacao import resolve_current_user
+from servicos.csrf import token_csrf
 from servicos.erros import registrar_tratadores_de_erro
 from servicos.formatacao import (
     formatar_cnj,
@@ -49,8 +50,28 @@ from servicos.formatacao import (
 
 BASE_DIR = Path(__file__).resolve().parent
 
+# Abrem sem sessão quando o sistema interno está ligado (além do blueprint do site público).
+ROTAS_SEM_LOGIN = {
+    "static",
+    "auth.pagina_login",
+    "auth.pagina_recuperar",
+    "auth_login",
+    "healthcheck",
+    "get_institucional",
+}
+# O sistema interno é da equipe. O papel CLIENTE (reservado a um futuro portal) só vê a própria conta.
+PAPEIS_DA_EQUIPE = {"SOCIO", "ADVOGADO", "ASSISTENTE"}
+ROTAS_DE_QUALQUER_USUARIO = {"auth.minha_conta", "auth.logout", "auth_me", "auth_logout"}
+
 
 def criar_aplicacao(database_url: Optional[str] = None) -> Flask:
+    sistema_interno = sistema_interno_ligado()
+    if sistema_interno and len(chave_secreta_configurada()) < 32:
+        raise RuntimeError(
+            "SISTEMA_INTERNO=true exige PYTHON_SECRET_KEY com pelo menos 32 caracteres. "
+            'Gere uma com: python3 -c "import secrets; print(secrets.token_hex(32))"'
+        )
+
     app = _create_api_app(database_url)
     app.template_folder = str(BASE_DIR / "templates")
     app.static_folder = str(BASE_DIR / "static")
@@ -72,6 +93,9 @@ def criar_aplicacao(database_url: Optional[str] = None) -> Flask:
     app.jinja_env.filters["cnj"] = formatar_cnj
     app.jinja_env.filters["status_processo"] = rotulo_status_processo
     app.jinja_env.filters["fase_processual"] = rotulo_fase_processual
+    app.jinja_env.globals["csrf_token"] = token_csrf
+    app.jinja_env.globals["sistema_interno"] = sistema_interno
+    app.jinja_env.globals["endereco_do_site"] = ENDERECO_DO_SITE
 
     @app.context_processor
     def injetar_contexto_global() -> Dict[str, Any]:
@@ -81,18 +105,33 @@ def criar_aplicacao(database_url: Optional[str] = None) -> Flask:
             "escritorio": FIRM_DATA,
         }
 
-    # MODO_PUBLICO=true (hospedagem): só o site público e os estáticos respondem.
-    # O sistema interno e a API (/api/*, /login, /painel, /clientes...) ficam em 404
-    # enquanto a autenticação não for corrigida (auditoria.md, pendência 6).
-    # Na Vercel (que define VERCEL=1) a trava vale mesmo se a variável não for configurada.
-    modo_publico_padrao = "true" if os.environ.get("VERCEL") else ""
-    if os.environ.get("MODO_PUBLICO", modo_publico_padrao).strip().lower() == "true":
+    # Padrão (inclusive na Vercel): só o site público e os estáticos respondem; /api/*, /login,
+    # /painel etc. dão 404. O sistema interno só liga com SISTEMA_INTERNO=true; qualquer outro valor,
+    # ou a falta da variável, mantém a trava fechada.
+    if not sistema_interno:
 
         @app.before_request
         def somente_site_publico() -> None:
             if request.endpoint == "static" or request.blueprint == publico_bp.name:
                 return None
             abort(404)
+
+    # Negar por padrão: com o sistema interno ligado, tudo fora do site público e de ROTAS_SEM_LOGIN
+    # exige sessão. Fica depois da trava acima, para que ela responda primeiro.
+    @app.before_request
+    def exigir_sessao() -> Any:
+        if request.endpoint is None:  # endereço inexistente: deixa o 404 acontecer
+            return None
+        if request.blueprint == publico_bp.name or request.endpoint in ROTAS_SEM_LOGIN:
+            return None
+        usuario = resolve_current_user(request)
+        if usuario is None:
+            if request.path.startswith("/api/"):
+                return jsonify({"error": "Faça login para continuar."}), 401
+            return redirect(url_for("auth.pagina_login"))
+        if usuario["role"] not in PAPEIS_DA_EQUIPE and request.endpoint not in ROTAS_DE_QUALQUER_USUARIO:
+            abort(403)
+        return None
 
     registrar_tratadores_de_erro(app)
     registrar_comandos(app)
@@ -102,4 +141,5 @@ def criar_aplicacao(database_url: Optional[str] = None) -> Flask:
 app = criar_aplicacao()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5002, debug=False)
+    # Só nesta máquina; para expor na rede, use um servidor WSGI atrás de HTTPS.
+    app.run(host="127.0.0.1", port=5002, debug=False)

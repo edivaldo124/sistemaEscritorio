@@ -11,6 +11,15 @@
     { "src": "static/**", "use": "@vercel/static" }
   ],
   "routes": [
+    {
+      "src": "/static/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; frame-ancestors 'none'"
+      },
+      "continue": true
+    },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "app.py" }
   ]

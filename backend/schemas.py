@@ -14,7 +14,7 @@ class LoginRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     email: str = Field(..., min_length=3, max_length=160)
-    pin: str = Field(..., min_length=3, max_length=64)
+    senha: str = Field(..., min_length=1, max_length=128)
 
 
 class ClientCreate(BaseModel):
@@ -134,7 +134,7 @@ class MovementCreate(BaseModel):
     dataOcorrencia: Optional[str] = None
     prazoFatal: Optional[str] = None
     concluido: bool = False
-    responsavelNome: str = "Dra. Bárbara de Melo Fernandes Vasconcelos (OAB/PB 19.571)"
+    # O responsável é o usuário da sessão, preenchido no servidor.
 
 
 class MovementUpdate(BaseModel):
@@ -196,7 +196,7 @@ class DocumentCreate(BaseModel):
     urlArquivo: Optional[str] = None
     processId: Optional[str] = None
     clientId: Optional[str] = None
-    autorNome: str = "Dra. Bárbara de Melo Fernandes Vasconcelos (OAB/PB 19.571)"
+    # O autor é o usuário da sessão, preenchido no servidor.
 
 
 class MessageCreate(BaseModel):
@@ -204,9 +204,7 @@ class MessageCreate(BaseModel):
 
     canal: Literal["GERAL", "SOCIETARIO", "CONTENCIOSO", "PROCESSO"] = "GERAL"
     conteudo: str = Field(..., min_length=2, max_length=4000)
-    autorId: Optional[str] = None
-    autorNome: str = Field(..., min_length=2, max_length=160)
-    autorOab: Optional[str] = None
+    # Autor (id, nome, OAB) vem do usuário da sessão, preenchido no servidor.
     processId: Optional[str] = None
     fixada: bool = False
 

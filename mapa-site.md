@@ -17,7 +17,7 @@
 └─ /login             Área restrita da equipe  (rodapé; fora do site público)
 ```
 
-Na hospedagem pública (`MODO_PUBLICO=true`) respondem só as páginas do site (Início, Áreas, O escritório, Artigos, Contato, Termos e Privacidade). `/login` e o sistema interno dão erro 404.
+Por padrão (inclusive na hospedagem) respondem só as páginas do site (Início, Áreas, O escritório, Artigos, Contato, Termos e Privacidade). `/login` e o sistema interno dão erro 404 até que `SISTEMA_INTERNO=true` seja configurado.
 
 Cabeçalho (todas as páginas): logo → Início · Áreas de atuação · O escritório · Artigos · Contato · WhatsApp.
 Rodapé (todas as páginas): logo e razão social, páginas, contato e horário, redes sociais, termos, privacidade e área restrita.

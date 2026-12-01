@@ -40,11 +40,36 @@ def get_database_url() -> str:
     return f"sqlite:///{DEFAULT_SQLITE_PATH}"
 
 
-SECRET_KEY = os.environ.get(
-    "PYTHON_SECRET_KEY",
-    os.environ.get("NEXTAUTH_SECRET", "mfv-advocacia-sousa-pb-python-secret-key-2026"),
-)
-ACCESS_PIN = os.environ.get("MFV_ACCESS_PIN", "19571")
+# Chave que já esteve publicada no repositório como padrão: nunca é aceita.
+CHAVE_PUBLICADA = "mfv-advocacia-sousa-pb-python-secret-key-2026"
+
+
+def em_hospedagem() -> bool:
+    return bool(os.environ.get("VERCEL") or os.environ.get("RENDER"))
+
+
+def sistema_interno_ligado() -> bool:
+    """O sistema interno (login, painel, /api/*) só liga com SISTEMA_INTERNO=true.
+
+    Sem a variável, ou com qualquer outro valor ("1", "sim", vazio), só o site público responde.
+    """
+    return os.environ.get("SISTEMA_INTERNO", "").strip().lower() == "true"
+
+
+def chave_secreta_configurada() -> str:
+    """Chave das sessões vinda do ambiente; vazia se não definida ou se for a chave já publicada."""
+    chave = (os.environ.get("PYTHON_SECRET_KEY") or os.environ.get("NEXTAUTH_SECRET") or "").strip()
+    return "" if chave == CHAVE_PUBLICADA else chave
+
+
+def cookie_seguro() -> bool:
+    """Cookies só por HTTPS: ligado por padrão na hospedagem; COOKIE_SECURE=false desliga."""
+    padrao = "true" if em_hospedagem() else "false"
+    return os.environ.get("COOKIE_SECURE", padrao).strip().lower() == "true"
+
+
+# Endereço público usado em links absolutos (og:image), em vez do cabeçalho Host da requisição.
+ENDERECO_DO_SITE = os.environ.get("SITE_URL", "https://mfv.edivaldodev.online").rstrip("/")
 BACKEND_HOST = os.environ.get("PYTHON_BACKEND_HOST", "127.0.0.1")
 BACKEND_PORT = int(os.environ.get("PYTHON_BACKEND_PORT", "5000"))
 

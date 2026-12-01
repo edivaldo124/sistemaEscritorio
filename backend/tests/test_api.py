@@ -10,14 +10,19 @@ import tempfile
 import unittest
 
 from backend.database import get_engine
-from servidor import criar_aplicacao
+from backend.tests.apoio import SENHA_BARBARA, SENHA_SECRETARIA, criar_app_interno, entrar
 
 
 class MfvPythonBackendTestCase(unittest.TestCase):
+    """Fluxos do sistema interno com login de verdade (SISTEMA_INTERNO=true, senha por usuário)."""
+
     def setUp(self) -> None:
         self.db_fd, self.db_path = tempfile.mkstemp(suffix=".db")
-        self.app = criar_aplicacao(f"sqlite:///{self.db_path}")
+        self.app = criar_app_interno(self.db_path)
         self.client = self.app.test_client()
+
+    def _entrar_como_socia(self) -> None:
+        self.assertEqual(entrar(self.client, "barbara@mfv.adv.br", SENHA_BARBARA).status_code, 200)
 
     def tearDown(self) -> None:
         get_engine().dispose()
@@ -28,19 +33,14 @@ class MfvPythonBackendTestCase(unittest.TestCase):
     def test_01_health_and_security_headers(self) -> None:
         resp = self.client.get("/api/health")
         self.assertEqual(resp.status_code, 200)
-        data = resp.get_json()
-        self.assertEqual(data["backend"], "python")
-        self.assertEqual(data["cnpj"], "22.233.391/0001-27")
-        self.assertEqual(data["nomeFantasia"], "MFV Advocacia")
-        self.assertEqual(data["comarcaSede"], "Sousa - PB")
-        self.assertEqual(data["usuariosInstitucionaisAtivos"], 3)
+        # Só o estado: versão do Python e contagem de usuários não são públicas.
+        self.assertEqual(resp.get_json(), {"status": "ok"})
         # OWASP headers
         self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
         self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
-        self.assertEqual(
-            resp.headers.get("X-Powered-By-Backend"),
-            "Python-Flask-SQLAlchemy-MFV",
-        )
+        self.assertIn("default-src 'self'", resp.headers.get("Content-Security-Policy", ""))
+        self.assertIsNone(resp.headers.get("X-Powered-By-Backend"))
+        self.assertIsNone(resp.headers.get("Access-Control-Allow-Origin"))
 
     def test_02_verified_institutional_data_and_zero_fake_records(self) -> None:
         inst = self.client.get("/api/institucional").get_json()
@@ -54,6 +54,7 @@ class MfvPythonBackendTestCase(unittest.TestCase):
         self.assertIn("OAB/PB 19.503", oabs)
 
         # Banco recém-inicializado NÃO pode conter clientes ou processos inventados
+        self._entrar_como_socia()
         resumo = self.client.get("/api/resumo").get_json()
         self.assertEqual(resumo["metricas"]["totalClientes"], 0)
         self.assertEqual(resumo["metricas"]["totalProcessos"], 0)
@@ -62,26 +63,22 @@ class MfvPythonBackendTestCase(unittest.TestCase):
         self.assertEqual(len(resumo["advogados"]), 3)
 
     def test_03_authentication_cookie_and_rbac_enforcement(self) -> None:
-        bad_login = self.client.post(
-            "/api/auth/login",
-            json={"email": "barbara@mfv.adv.br", "pin": "00000"},
-        )
-        self.assertEqual(bad_login.status_code, 401)
+        self.assertEqual(entrar(self.client, "barbara@mfv.adv.br", "senha-errada-123").status_code, 401)
 
-        ok_login = self.client.post(
-            "/api/auth/login",
-            json={"email": "barbara@mfv.adv.br", "pin": "OAB/PB 19.571"},
-        )
+        ok_login = entrar(self.client, "barbara@mfv.adv.br", SENHA_BARBARA)
         self.assertEqual(ok_login.status_code, 200)
         login_data = ok_login.get_json()
         self.assertTrue(login_data["authenticated"])
         self.assertEqual(login_data["user"]["oab"], "OAB/PB 19.571")
+        self.assertNotIn("token", login_data)
+        self.assertNotIn("senhaHash", login_data["user"])
         self.assertIn("mfv_py_session=", ok_login.headers.get("Set-Cookie", ""))
 
         # RBAC: Perfil ASSISTENTE não pode criar novos usuários institucionais
-        forbidden = self.client.post(
+        assistente = self.app.test_client()
+        self.assertEqual(entrar(assistente, "contato@mfv.adv.br", SENHA_SECRETARIA).status_code, 200)
+        forbidden = assistente.post(
             "/api/usuarios",
-            headers={"X-MFV-Role": "ASSISTENTE"},
             json={
                 "name": "Integrante Teste",
                 "email": "teste@mfv.adv.br",
@@ -93,6 +90,7 @@ class MfvPythonBackendTestCase(unittest.TestCase):
         self.assertEqual(forbidden.status_code, 403)
 
     def test_04_full_legal_workflow_crud(self) -> None:
+        self._entrar_como_socia()
         # 1. Cadastra cliente real durante uso do sistema
         cli_resp = self.client.post(
             "/api/clientes",
@@ -174,16 +172,16 @@ class MfvPythonBackendTestCase(unittest.TestCase):
             json={
                 "canal": "PROCESSO",
                 "conteudo": "Protocolada petição inicial no PJe 1º Grau — Comarca de Sousa.",
-                "autorId": "socio-barbara-mfv",
-                "autorNome": "Dra. Bárbara de Melo Fernandes Vasconcelos",
-                "autorOab": "OAB/PB 19.571",
                 "processId": process_id,
                 "fixada": True,
             },
         )
         self.assertEqual(chat_resp.status_code, 201)
+        # O autor vem da sessão, não do corpo da requisição.
+        self.assertEqual(chat_resp.get_json()["autorOab"], "OAB/PB 19.571")
 
     def test_05_blueprints_and_templates_organization(self) -> None:
+        self._entrar_como_socia()
         rotas_paginas = [
             "/",
             "/inicio",

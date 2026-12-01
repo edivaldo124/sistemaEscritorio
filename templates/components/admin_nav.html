@@ -45,6 +45,7 @@
         {% endif %}
         <a class="lateral__link-site" href="{{ url_for('publico.inicio') }}">Portal Institucional</a>
         <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class="lateral__sair" type="submit">Encerrar Sessão</button>
         </form>
     </div>
