@@ -1,0 +1,23 @@
+# Acorda o site no Render às 7h (Brasília). Daí até as 23h quem o mantém acordado é o
+# servicos/keep_alive.py, que roda dentro do próprio app e não consegue acordá-lo sozinho.
+# O GitHub pode atrasar agendamentos em alguns minutos, e desliga os de repositório público
+# depois de 60 dias sem commits.
+name: Acordar o site
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10h UTC = 7h em Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Abrir a página inicial
+        run: >-
+          curl --fail --silent --show-error --output /dev/null
+          --max-time 120 --retry 4 --retry-delay 30 --retry-all-errors
+          https://mfv-advocacia.onrender.com/
