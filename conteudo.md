@@ -33,7 +33,7 @@
 |---|---|---|
 | Abertura (tela de carregamento, só na primeira página da aba) | Melo Fernandes & Vasconcelos · Sousa, Paraíba · 2015 · Rua Lafaiete Píres Ferreira, 35 · Centro · Sousa/PB · logotipo dourado | SO; GM |
 | Trilho, ato 1: título | Melo Fernandes & Vasconcelos | SO |
-| Trilho, ato 1: subtítulo | Advocacia próxima para empresas e pessoas de Sousa e região, desde 2015. (A2: era "Advocacia em Sousa, Paraíba, desde 2015."; motivo em [conteudo-a2.md](conteudo-a2.md)) | SO (instalado em 2015 em Sousa; atende empresas e pessoas físicas) |
+| Trilho, ato 1: subtítulo | Advocacia próxima para empresas e pessoas de Sousa e região, desde 2015. (A2: era "Advocacia em Sousa, Paraíba, desde 2015."; motivo em "Revisão da Avaliação 2", abaixo) | SO (instalado em 2015 em Sousa; atende empresas e pessoas físicas) |
 | Trilho, ato 1: CTAs | **Falar pelo WhatsApp** (abre o WhatsApp) · **Conhecer o escritório** (vai a O escritório) | Projeto |
 | Trilho: vídeo | O letreiro da fachada ao anoitecer, numa aproximação lenta até o monograma dourado. O vídeo não toca sozinho: avança e volta com a rolagem, sem som. | Gerado com IA a partir da foto da fachada do SO (`estrutura.png`); prompts em `docs/midia-ia/prompts.md` |
 | Trilho, ato 2: manchete 1 | Rótulo **Empresas** · título **Para cada fase do seu negócio.** · Assessoria jurídica contínua ou pontual, do contrato ao contencioso, para empresas de Sousa e região. | SO ("empresas em diferentes estágios do negócio", consultivo e contencioso); público-alvo do [briefing.md](briefing.md) |
@@ -52,7 +52,7 @@
 | Onde estamos: CTAs | **Ver no mapa** (Google Maps) · **Todos os contatos** (vai a Contato) | Projeto |
 | Onde estamos: foto | Fachada do escritório, com o letreiro dourado sobre mármore escuro | SO (`estrutura.png`, recortada) |
 | Chamada final | **Fale com a MFV.** (era "Fale com o escritório.", que repetia a manchete 3 do trilho) · Conte o seu caso. A conversa pode começar agora, pelo WhatsApp. · CTAs **Falar pelo WhatsApp** e **Solicitar consulta** (vai ao formulário de Contato) | Projeto |
-| Chamada final: foto de fundo (ilustrativa) | A ponta da mesa da sala de reuniões pronta para a consulta: pasta de couro, caneta, copo d'água e a cadeira virada para quem chega. Sem pessoas e sem texto. | Gerada com IA a partir da sala de reuniões real (prompt H em [imagens-a2.md](imagens-a2.md)) |
+| Chamada final: foto de fundo (ilustrativa) | A ponta da mesa da sala de reuniões pronta para a consulta: pasta de couro, caneta, copo d'água e a cadeira virada para quem chega. Sem pessoas e sem texto. | Gerada com IA a partir da sala de reuniões real (prompt H em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md)) |
 
 ## 2. Áreas de atuação (`/areas-de-atuacao`)
 
@@ -84,7 +84,7 @@ Os **nomes** das oito áreas são os que o SO destaca. As **definições** foram
 | Seção | Texto no site | Fonte |
 |---|---|---|
 | Rótulo e título | O escritório · **Um escritório de Sousa, desde 2015** | SO |
-| Topo: foto (ilustrativa) | O lustre de anéis dourados da sala de reuniões, contra a parede de madeira | Gerada com IA a partir da sala de reuniões real (prompt I em [imagens-a2.md](imagens-a2.md)). Até 30/11 era o quadro final do vídeo; o guia da A2 pede imagem própria por página |
+| Topo: foto (ilustrativa) | O lustre de anéis dourados da sala de reuniões, contra a parede de madeira | Gerada com IA a partir da sala de reuniões real (prompt I em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md)). Até 30/11 era o quadro final do vídeo; o guia da A2 pede imagem própria por página |
 | Subtítulo | Há 11 anos, a MFV Advocacia atende empresas e pessoas físicas na Paraíba. | SO; cálculo |
 | História | Título **A história do escritório** · O escritório foi fundado por Bárbara de Melo Fernandes e Higor Vasconcelos de Almeida, sócios desde a origem. A parceria dos dois vem do ensino médio e se consolidou na advocacia. · A sede fica em Sousa desde 2015. A principal frente é a assessoria a empresas, em diferentes estágios do negócio. Pessoas físicas também são atendidas, tanto na orientação quanto nas ações judiciais. | SO |
 | História: foto | Retrato de duas pessoas da equipe diante de uma parede de mármore iluminada. Legenda: Foto da seção de história do site oficial do escritório. | SO (`DSC_9192.jpg`) |
@@ -152,6 +152,42 @@ Os títulos são copiados como o blog os publica, inclusive sem acento em "atuac
 - Frases genéricas como "soluções", "excelência" e "tradição" não aparecem nas páginas públicas (busca feita nos templates públicos e em `servicos/conteudo_publico.py`).
 - As definições das oito áreas são o único texto escrito do zero para o site. Estão marcadas acima como definições do projeto e aguardam confirmação do escritório.
 
+## Revisão da Avaliação 2 (01/12/2026)
+
+Etapa 1 do guia da A2: o texto de todas as páginas foi revisto, com atenção especial à Home. Para cada título, subtítulo e CTA a pergunta foi: o que o visitante deve **perceber, sentir ou fazer** ao ler? A regra não muda: benefício de processo, nunca de resultado (veja "Limites da persuasão" no [briefing.md](briefing.md)). As tabelas acima já trazem o texto novo.
+
+### Início: o que mudou
+
+A Home da A1 descrevia características ("Advocacia em Sousa, Paraíba", "Para empresas e para pessoas", "No centro de Sousa"). Na A2 cada texto passa a dizer o que o visitante ganha, e cada manchete fala com um dos dois públicos do briefing.
+
+| Lugar | A1 | A2 | Finalidade |
+|---|---|---|---|
+| Hero: subtítulo | Advocacia em Sousa, Paraíba, desde 2015. | Advocacia próxima para empresas e pessoas de Sousa e região, desde 2015. | A proposta de valor numa linha: proximidade, para quem é, onde e há quanto tempo. O visitante *percebe* que o site é para ele. |
+| Manchete 1 | Atuação · Para empresas e para pessoas. | Empresas · Para cada fase do seu negócio. | Fala com o empresário: *sentir* que terá acompanhamento, não um atendimento avulso. |
+| Manchete 2 | Onde estamos · No centro de Sousa. | Pessoas · Um caminho para o seu caso. | Fala com a pessoa física: *perceber* que o problema dela tem nome e lugar aqui. |
+| Manchete 3 | Contato · Fale com o escritório. | Atendimento · Perto de você, em Sousa. | Proximidade como benefício, com o endereço e o horário como prova. |
+| Chamada final | Fale com a MFV. (só os botões) | Fale com a MFV. · Conte o seu caso. A conversa pode começar agora, pelo WhatsApp. | Baixa a barreira do primeiro contato. A foto nova da sala pronta para receber reforça o convite. |
+
+Ficaram iguais, porque já cumpriam a finalidade:
+- o título da hero (o nome do escritório) e os botões "Falar pelo WhatsApp" e "Conhecer o escritório";
+- a história em uma frase;
+- os números;
+- o índice de áreas, com o convite "Não encontrou a sua área?";
+- o endereço e o horário.
+
+As manchetes têm no máximo duas linhas de cerca de 15 letras, porque o título tem `max-width: 12ch`. A versão "Um caminho claro" quebrava em três linhas e foi encurtada (ciclo 11 do [auditoria.md](auditoria.md)).
+
+### Demais páginas: revistas e mantidas
+
+| Página | Texto-chave | Finalidade |
+|---|---|---|
+| Áreas de atuação | **Direito para empresas e para pessoas** e as oito definições | As definições traduzem o nome técnico em situações reais ("conflitos nas relações de consumo"), que é a passagem de característica a benefício que o guia pede |
+| O escritório | **Um escritório de Sousa, desde 2015** e a história dos sócios | Raiz local, tempo de casa e pessoas reais com nome e OAB. O topo ganhou imagem própria (o lustre da sala de reuniões) |
+| Artigos | **Artigos do escritório** · **Quer conversar sobre o seu caso?** | Autoridade pelo conteúdo, e o próximo passo para quem leu |
+| Contato | **Solicitar consulta** · "O que você digita não fica guardado neste site." · **Abrir conversa no WhatsApp** | Dois benefícios reais (a mensagem sai pronta e nada fica guardado), e um CTA que diz exatamente o que acontece |
+
+Busca feita em 01/12/2026 nos templates públicos e em `servicos/conteudo_publico.py`: "soluções", "excelência", "tradição", "garantia", "líder" e "resultado garantido" não aparecem. "O melhor" aparece só em "ele orienta o melhor caminho", que fala da orientação ao caso e não compara o escritório com outros.
+
 ## Verificado, mas **não publicado** (e por quê)
 
 | Informação | Por que ficou de fora |
@@ -180,7 +216,7 @@ Logotipo, fotos e vídeos são do escritório e foram copiados de mfv.adv.br par
 
 ### Mídia gerada com IA (30/11/2026)
 
-O vídeo da Home e as fotos do topo de Áreas de atuação, O escritório, Artigos e Contato foram feitos no Google Flow (Nano Banana Pro para imagem e Veo 3.1 para vídeo). Os prompts foram escritos pelo ChatGPT com os 7 princípios da aula e estão todos em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md).
+O vídeo da Home, as fotos do topo de Áreas de atuação, O escritório, Artigos e Contato e a foto da chamada final da Home foram feitos no Google Flow (Nano Banana Pro para imagem e Veo 3.1 para vídeo). Os prompts seguem os 7 princípios da aula e estão todos em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md), com a finalidade de cada imagem.
 
 | Mídia | Parte de | O que vem da foto e o que a IA fez |
 |---|---|---|

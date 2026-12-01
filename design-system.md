@@ -555,3 +555,45 @@ A grade de cartões brancos da Home saiu (era o ponto mais genérico do site, co
 | Foto do topo "atrás do palco" (30/11, ciclo 8) | Mantida no computador. No celular a foto fica acima do texto |
 | Rótulo das manchetes em `--ouro-2` (10/11) | Passa a `--ouro-3`, o ouro claro do mesmo logotipo |
 | Um botão principal por tela | Mantida: o WhatsApp do cabeçalho continua em contorno |
+
+## Extensão de 01/12/2026 — Avaliação 2: referências usadas e chamada final com foto
+
+> Acrescentada para a etapa 4 do guia da A2, que pede identificar os Design Systems usados. **Nada acima foi apagado.** Não há cor, fonte nem token novo.
+
+### Referências usadas no projeto
+
+| Referência | O que foi aproveitado |
+|---|---|
+| **Design System do professor** — **[preencher: quais dos arquivos `design_system1.html` a `design_system6.html`]** | **[preencher: elementos aproveitados]** |
+| **Legora — Style Reference** (o texto original deste arquivo, entregue na A1) | Títulos em serifa leve com tracking negativo e corpo em sans humanista; muito espaço; uma foto cinematográfica por página; um botão sólido como única peça de alto contraste; linhas finas no lugar de sombra |
+| **Linguagem Apple Design** (extensão de 06/11) | Palco escuro alternado com faixas claras; botão em pílula; vídeo controlado pela rolagem, como nas páginas de produto; profundidade 3D só com CSS |
+| **Padrão Framerate** (extensão de 10/11) | Hero fixo durante a rolagem ("trilho"), manchetes que trocam com o progresso, medidor de 00 a 100 e tela de abertura |
+
+### Como cada elemento aparece no site
+
+| Elemento | No site |
+|---|---|
+| Tipografia | Cormorant Garamond 300 nos títulos (48 a 128 px) e Inter no corpo, servidas pelo próprio site (`static/fonts/`) |
+| Cores | Palco obsidiana `#0b0b0c` com texto `#f5f5f7`; faixas papel e marfim; ouro do logotipo só na ação principal, nos números, no foco e no monograma. A mesma paleta está nos prompts de imagem e vídeo |
+| Hierarquia | Um `h1` por página. Rótulo em caixa alta, título grande em serifa e subtítulo curto. Na Home, a hierarquia acompanha a rolagem: o nome do escritório, depois três manchetes |
+| Espaçamentos | Escala `--espaco-*` de 4 a 160 px, com o intervalo fixo `--intervalo-secao` entre seções |
+| Botões | Pílula com 44 px de altura mínima. Um principal por tela, em ouro; o secundário em contorno |
+| Cards | Fotos em cartão com raio de 20 px (equipe, fachada, sócios), que inclinam até 10° com o ponteiro |
+| Listas | Índice editorial de áreas, lista das oito áreas, canais de contato separados por fio e artigos com data |
+| Animações e efeitos | Vídeo controlado pela rolagem (o parallax da etapa 5), painel que se endireita, palavras que acendem, partículas douradas e cabeçalho translúcido. Tudo desligado com `prefers-reduced-motion` |
+| Tratamento de imagens | Uma imagem 16:9 por página, em WebP de 1376 e 800 px, com os objetos no terço direito, o lado esquerdo escuro e um véu medido para o texto |
+
+### Chamada final da Home com foto (`.secao--com-foto`)
+
+| Peça | Regra |
+|---|---|
+| Foto | A sala de reuniões pronta para a consulta (gerada com IA a partir da sala real), atrás de "Fale com a MFV.", em WebP de 1376 e 800 px, carregada só perto da tela (`loading="lazy"`). É decorativa (`alt=""`, `aria-hidden`) |
+| Véu | Radial, mais escuro no centro, onde ficam o título e os botões, com fundo e topo em obsidiana para emendar com as seções vizinhas. Quando há foto, o monograma de fundo some |
+| Contraste medido | Pior ponto atrás de cada texto: título de 12,8:1 a 13,7:1, texto de apoio de 8,6:1 a 9,4:1 e botão em contorno de 7,6:1 a 9,0:1, em 1440, 390 e 360 px |
+
+### Regras anteriores que esta extensão mantém
+
+| Regra | Nesta extensão |
+|---|---|
+| Uma foto cinematográfica por página (30/11) | Mantida. O topo de O escritório deixa de usar o quadro final do vídeo e ganha foto própria, o lustre da sala de reuniões |
+| Texto sobre foto medido no pior ponto (30/11, ciclo 9) | Aplicada à chamada final |

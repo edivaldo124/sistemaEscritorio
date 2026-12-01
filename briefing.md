@@ -80,3 +80,36 @@ As siglas de origem (SO, CNPJ, OAB, GM) estão explicadas em [conteudo.md](conte
 - Depoimentos e avaliações de clientes (veja o motivo em [conteudo.md](conteudo.md)).
 - Fotos individuais de cada advogado: o escritório não identifica quem aparece em cada foto.
 - Blog e podcast próprios: o site aponta para os do escritório.
+
+## Atualização da Avaliação 2 (01/12/2026)
+
+> Etapa 1 do guia da A2: briefing conferido e ajustado só no necessário. Os fatos acima continuam válidos e foram conferidos de novo: 11 anos de atuação (2015 a 2026), 32+ áreas, 2 sócios, mesmo endereço, horário e canais. O público e o CTA principal também não mudam. A A2 acrescenta **como** o site comunica o valor do escritório.
+
+### Comunicar o valor, não só informar
+
+Na A1 o site respondia quem são, em que ajudam e onde ficam. Na A2 ele também precisa fazer o visitante sentir que vale a pena dar o primeiro passo.
+
+| Não se limitar a… | Comunicar o valor da experiência |
+|---|---|
+| "Assessoria jurídica empresarial" | Alguém que acompanha **cada fase do negócio**, do contrato ao contencioso |
+| "Atendimento a pessoas físicas" | Um **caminho** para quem chega com um problema concreto: trabalho, consumo, família, saúde ou previdência |
+| "Endereço e horário" | **Proximidade**: sede no centro de Sousa e WhatsApp a um toque |
+| "Uma sala de reuniões" | **Acolhimento e discrição**: uma sala pronta para ouvir |
+
+### Proposta de valor refinada
+
+**Advocacia próxima para empresas e pessoas de Sousa e região, desde 2015.** Cada palavra tem fonte: "próxima" vem da sede no centro e do atendimento presencial, "empresas e pessoas" é o que o escritório declara atender, e "desde 2015" é o ano da instalação.
+
+### O que o visitante deve perceber, sentir e fazer
+
+| | Na Home | Nas demais páginas |
+|---|---|---|
+| **Perceber** | É um escritório real de Sousa, com nome, sede e sócios identificados (OAB no rodapé) | O que o escritório faz, quem são os sócios, o que publica e como falar com ele |
+| **Sentir** | Seriedade e acolhimento: a fachada vista de perto, o dourado sóbrio, a sala pronta para receber | Confiança: o que se afirma tem fonte, e nada é prometido |
+| **Fazer** | Falar pelo WhatsApp, ou conhecer o escritório antes | Solicitar consulta pelo formulário, que monta a mensagem no WhatsApp |
+
+### Limites da persuasão neste negócio
+
+A publicidade da advocacia deve ser informativa, discreta e sóbria (Código de Ética e Disciplina da OAB e Provimento 205/2021). Por isso a A2 fala de **benefício de processo** ("orienta", "acompanha", "perto de você"), nunca de **resultado** ("ganhe a causa", "garantia"). Também não usa urgência artificial, preço, comparação nem depoimento. A persuasão fica por conta da imagem, do ritmo da página e da clareza do texto.
+
+Os textos revistos de cada página estão no [conteudo.md](conteudo.md) (seção "Revisão da Avaliação 2"). As imagens e o vídeo estão em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md).

@@ -1,6 +1,6 @@
 # Auditoria — Site da MFV Advocacia
 
-Data: 06/11/2026 (ciclos 1 a 5), 10 a 11/11/2026 (ciclo 6) e 30/11/2026 (ciclos 8 e 9). Os `.md` do roteiro foram revisados em 11/11/2026 · Projeto: redesign multipágina do site da MFV Advocacia (Sousa/PB).
+Data: 06/11/2026 (ciclos 1 a 5), 10 a 11/11/2026 (ciclo 6), 30/11/2026 (ciclos 8 e 9) e 01/12/2026 (ciclos 10 a 12, Avaliação 2). Os `.md` do roteiro foram revisados em 11/11/2026 · Projeto: redesign multipágina do site da MFV Advocacia (Sousa/PB).
 Documentos de apoio: [briefing.md](briefing.md) · [mapa-site.md](mapa-site.md) · [conteudo.md](conteudo.md) · [design-system.md](design-system.md).
 
 **Como testei:** servidor Flask local com banco de teste, Chromium em 1440×900 (desktop) e 390×844 (celular), 30 testes de Python (`python3 -m unittest discover -s backend/tests`: 23 do site e do sistema e 7 que travam os `.md` do roteiro) e 4 de Jest. No ciclo 6 as capturas foram tiradas por um roteiro do Playwright em seis pontos da rolagem do trilho (0, 12, 30, 55, 80 e 100%), nas duas larguras e com movimento reduzido emulado.
@@ -134,6 +134,47 @@ Formato: **OBSERVAR → IDENTIFICAR → EXPLICAR → CORRIGIR → TESTAR → DEC
 - **ACHADOS DURANTE O TESTE:** o aviso de fonte "pré-carregada e não usada" que apareceu em Privacidade não se repete em abas novas. Era efeito da navegação em sequência do teste, não do site.
 - **DECISÃO:** mantido. Volta atrás numa decisão do ciclo 4 (números que contam). Se preferir a contagem, os arquivos anteriores estão em `~/backups/sistemaEscritorio/` (sufixo `bak-2026-11-30-ciclo9-refino-front`).
 
+### Ciclo 10 — Avaliação 2: conferência contra o guia, imagens próprias e texto da Home (01/12/2026)
+
+> Os ciclos 10 a 12 são os ciclos 3 a 5 do [auditoria-a2.md](auditoria-a2.md), que reúne toda a A2 (os ciclos 8 e 9 acima são os ciclos 1 e 2 de lá).
+
+- **PROBLEMA:** a leitura do guia da A2 item a item mostrou quatro faltas:
+  - Início e O escritório não tinham imagem própria gerada com IA. O topo de O escritório era o quadro final do vídeo, e o guia diz que os quadros não substituem as imagens das páginas.
+  - Os quadros do vídeo não estavam salvos como arquivos.
+  - O texto da Home descrevia características ("Advocacia em Sousa, Paraíba", "Para empresas e para pessoas", "No centro de Sousa") em vez de benefícios.
+  - Faltavam os documentos da A2.
+- **PROMPT UTILIZADO:** "não mexa em nada, só olhe se tem tudo isso" e depois "faça o restante".
+- **RESULTADO:**
+  - Duas imagens novas no Google Flow, a partir da sala de reuniões real: a mesa pronta para a consulta, no fundo da chamada final da Home, e o lustre de anéis dourados, no topo de O escritório (prompts H e I em [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md)).
+  - Os quadros salvos como `static/img/frame-inicial.jpg` e `frame-final.jpg`.
+  - O subtítulo da hero, as três manchetes do trilho e a chamada final reescritos com foco em benefício (antes e depois em [conteudo.md](conteudo.md), "Revisão da Avaliação 2").
+  - Os documentos atualizados, e os `*-a2.md` criados.
+- **TESTE:**
+  - Testes do projeto passando.
+  - No Chromium, 7 páginas em 1440 e 390 px: nenhum erro de console, nenhuma resposta 4xx/5xx, nenhuma rolagem lateral, nenhuma imagem quebrada e um `h1` por página.
+  - O vídeo segue a rolagem nos dois sentidos (0 → 7,78 s ao descer e de volta a 0,05 s ao subir).
+- **DECISÃO:** mantido. O problema achado nas capturas foi para o ciclo 11.
+
+### Ciclo 11 — Manchete quebrada em três linhas (01/12/2026)
+
+- **PROBLEMA:** na captura do computador, a manchete nova "Um caminho claro / para o seu caso." aparecia em três linhas, com "claro" sozinho. O título tem `max-width: 12ch`, que comporta cerca de 15 letras finas por linha. "Um caminho claro" (16) e "no centro de Sousa." (19) passavam disso.
+- **RESULTADO:** "Um caminho / para o seu caso." e "Perto de você, / em Sousa.". O "Centro" voltou ao texto de apoio, junto do endereço.
+- **TESTE:**
+  - As três manchetes ficam em 2 linhas em 1440, 390 e 360 px.
+  - Contraste da chamada final sobre a foto nova, medido no pior ponto: título de 12,8:1 a 13,7:1, texto de 8,6:1 a 9,4:1 e botão em contorno de 7,6:1 a 9,0:1.
+- **DECISÃO:** mantido.
+
+### Ciclo 12 — Site publicado no Render (01/12/2026)
+
+- **PROBLEMA:** conferir o site publicado, inclusive em janela anônima (contexto novo do navegador, sem cookies nem cache).
+- **TESTE:**
+  - Em https://mfv-advocacia.onrender.com, as mesmas 7 páginas nas duas larguras, sem nenhum erro.
+  - O vídeo nos dois sentidos, no computador e no celular.
+  - O sistema interno fechado: `/login`, `/painel` e `/api/*` respondem 404.
+  - O subdomínio https://mfv.edivaldodev.online aponta para o mesmo serviço do Render.
+- **ACHADO DURANTE O TESTE (corrigido):** o link "Área restrita da equipe" do rodapé levava a `/login`, que dá 404 na hospedagem. A correção (mostrar o link só com o sistema interno ligado) entrou no commit da segurança. Depois do deploy, o link não aparece mais no rodapé publicado.
+- **DECISÃO:** mantido.
+
 ---
 
 ## 4. Checklist antes de terminar
@@ -152,7 +193,7 @@ Formato: **OBSERVAR → IDENTIFICAR → EXPLICAR → CORRIGIR → TESTAR → DEC
 ## 5. Pendências e riscos
 
 1. **Reel do Instagram: só vi a capa e a legenda, não o movimento.** O download exige login. Pelo player público de incorporação consegui a capa (um site de portfólio num notebook, fundo escuro, título vermelho enorme e rosto em recorte) e a legenda ("Comenta Portfólio pra receber o prompt na DM", com as hashtags #claudecode, #webdesign, #landingpage, #portfólio e #vibecoding). No ciclo 6 o hero passou a seguir um padrão nomeado (os templates Framerate, pedidos pelo autor pela skill): hero fixo controlado pela rolagem, manchetes que trocam, medidor e abertura. **Continuo sem ter visto o vídeo.** Para acertar o que faltar, envie o arquivo do reel (baixe pelo celular ou grave a tela) ou descreva em uma frase o que mais chamou a sua atenção.
-2. **Autorização das imagens.** Logotipo e fotos são do escritório, copiados de mfv.adv.br. Para a sala de aula está claro no rodapé. Para publicar, peça autorização. Vale também para a mídia gerada com IA, que parte das fotos do escritório: o vídeo e o topo de O escritório vêm da fachada, e o topo de Contato é a sala de reuniões real com as pessoas tiradas.
+2. **Autorização das imagens.** Logotipo e fotos são do escritório, copiados de mfv.adv.br. Para a sala de aula está claro no rodapé. Para publicar, peça autorização. Vale também para a mídia gerada com IA, que parte das fotos do escritório: o vídeo vem da fachada; o topo de Contato é a sala de reuniões real com as pessoas tiradas, e dela partem também o topo de O escritório e a foto da chamada final da Home (01/12/2026).
 3. **Telefone.** O site oficial diz (83) 98122-9292. O Google Maps mostra (83) 98199-9292. Usei o do site. Confirme com o escritório.
 4. **Fotos sem nome.** O escritório não identifica quem aparece em cada foto. A Home mostra quatro pessoas e a página do escritório mostra duas. Nenhuma foto foi ligada a um nome.
 5. **Avaliações do Google.** Existem (5,0 com 31 avaliações, em 06/11/2026), mas ficaram de fora. Motivo em [conteudo.md](conteudo.md).
@@ -162,6 +203,8 @@ Formato: **OBSERVAR → IDENTIFICAR → EXPLICAR → CORRIGIR → TESTAR → DEC
 9. **Abertura do site.** A tela de abertura (padrão Framerate) atrasa a primeira pintura em até 0,9 s na primeira página de cada aba. Se preferir o site sem ela, basta tirar o `include` de `components/abertura.html` em `templates/publico/inicio.html`; o resto não depende dela.
 10. **`design-system.md` foi estendido.** O roteiro diz "Não altere o DESIGN.md inicialmente" e pede que o site siga o design system, corrigindo as divergências no site. O autor pediu o visual escuro com ouro, o trilho cinematográfico e, depois, o vídeo e as fotos gerados com IA, então o arquivo ganhou três extensões datadas **ao final**; o texto original continua idêntico (conferido por `cmp` com a cópia de 06/11 e por teste). Risco: o professor pode ler "escuro, ouro e botões em pílula" como uma segunda identidade visual. Se ele exigir o design system puro, há duas saídas: mover as extensões para outro arquivo e deixar o `design-system.md` como veio, ou voltar o site ao creme da versão 1 (que o autor não aprovou). **Decisão do autor.**
 11. **Pasta `site/` do roteiro.** A etapa 6 mostra `projeto/` com os quatro `.md` e uma pasta `site/`. Aqui o site fica na raiz, junto do sistema interno, e a raiz faz o papel de `projeto/`. Mover o código para `site/` exigiria mudar também a hospedagem (o Render inicia por `gunicorn app:app` na raiz). Não foi movido.
+12. **MP4 original do Flow (A2).** O vídeo do site é o do Flow recodificado para a busca nos dois sentidos. O guia da A2 pede para manter o MP4 original; ele está no Flow ("Architectural video of building …") e ainda falta no repositório.
+13. **Design System do professor (A2).** Falta indicar quais dos arquivos `design_system1.html` a `design_system6.html` foram usados (no [design-system.md](design-system.md), extensão de 01/12, e no [design-system-a2.md](design-system-a2.md)).
 
 ---
 

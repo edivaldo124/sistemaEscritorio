@@ -40,7 +40,7 @@
   1. Duas imagens novas no Google Flow, a partir da sala de reuniões real: a mesa pronta para a consulta, na chamada final da Home, e o lustre de anéis dourados, no topo de O escritório. Prompts H e I em [imagens-a2.md](imagens-a2.md).
   2. Os quadros A e B foram baixados do Flow em 2K e salvos como `static/img/frame-inicial.jpg` e `frame-final.jpg`.
   3. O subtítulo da hero, as três manchetes do trilho e a chamada final foram reescritos com foco em benefício. O antes e depois está em [conteudo-a2.md](conteudo-a2.md).
-  4. Os seis documentos da A2 e o `entrega-a2.md` foram escritos.
+  4. Os documentos da A2 (`*-a2.md`) foram escritos. Os documentos que já existiam também foram atualizados: [briefing.md](briefing.md), [conteudo.md](conteudo.md), [design-system.md](design-system.md), [auditoria.md](auditoria.md) (ciclos 10 a 12) e [docs/midia-ia/prompts.md](docs/midia-ia/prompts.md).
 - **TESTAR:**
   - Testes do projeto: passaram.
   - Navegador, 7 páginas × 2 larguras: nenhum erro de console, nenhuma resposta 4xx/5xx, nenhuma rolagem lateral, nenhuma imagem quebrada, um `h1` por página e os 10 links internos respondendo.
@@ -68,7 +68,7 @@
 
 | O que verificar | Resultado |
 |---|---|
-| Navegação | Menu, links, CTAs e botões funcionam nas 7 páginas. Os links internos respondem, menos o "Área restrita da equipe" no site publicado (pendência 4). Os externos (WhatsApp, mapa, redes, site oficial) abrem em outra aba. |
+| Navegação | Menu, links, CTAs e botões funcionam nas 7 páginas. Todos os links internos respondem (o "Área restrita da equipe", que dava 404, saiu do rodapé publicado). Os externos (WhatsApp, mapa, redes, site oficial) abrem em outra aba. |
 | Conteúdo | Textos revistos em todas as páginas. A Home foi reescrita com foco em benefício ([conteudo-a2.md](conteudo-a2.md)). Nenhum fato inventado, nenhuma promessa de resultado. |
 | Coerência visual | Mesma paleta, fontes, botões e tratamento de imagem em todas as páginas ([design-system-a2.md](design-system-a2.md)). |
 | Imagens e vídeo | Nenhuma imagem quebrada. Cada página tem a sua imagem gerada com IA, e o vídeo carrega nas duas orientações. |
@@ -81,7 +81,7 @@
 1. **MP4 original do Flow:** o vídeo do site é o do Flow recodificado para a busca nos dois sentidos. O arquivo baixado sem recodificação ainda falta no repositório ([video-a2.md](video-a2.md)).
 2. **Design System do professor:** falta indicar quais dos arquivos `design_system1.html` a `design_system6.html` foram usados ([design-system-a2.md](design-system-a2.md)).
 3. **Da A1, ainda abertas:** a autorização do escritório para as imagens e a confirmação do telefone ([auditoria.md](auditoria.md), seção 5).
-4. **Link "Área restrita da equipe" no rodapé do site publicado:** responde 404 (ciclo 5). Sai com o commit do trabalho de segurança do sistema interno.
+4. ~~Link "Área restrita da equipe" no rodapé do site publicado~~: resolvido no commit `6a2aa40` (ciclo 5).
 
 ## Ciclo 5 (01/12) — Site publicado no Render
 
@@ -92,8 +92,9 @@
   - Vídeo no site publicado. Computador: 0 → 1,90 → 3,92 → 5,87 → 7,78 s ao descer e 7,78 → 5,89 → 3,94 → 1,97 → 0,05 s ao subir. Celular: 0 → 1,94 → 3,91 → 5,86 → 7,78 → 5,89 → 3,92 → 1,98 → 0,01 s.
   - O sistema interno continua fechado: `/login`, `/painel` e `/api/*` respondem 404.
 - **IDENTIFICAR:** dos 11 links internos, 1 está quebrado. O link "Área restrita da equipe", no rodapé, leva a `/login`, que responde 404 porque a hospedagem só serve o site público. Vem da A1 e não da mudança da A2. Localmente o link não aparecia, porque a correção já está pronta em outra frente de trabalho.
-- **CORRIGIR:** a correção é mostrar o link só quando o sistema interno estiver ligado. Ela está no trabalho de segurança do sistema interno, ainda sem commit, e entra no ar com ele.
-- **DECIDIR:** mantido. O link do rodapé fica como pendência 4.
+- **CORRIGIR:** o link passa a aparecer só quando o sistema interno está ligado. A correção veio no commit de segurança do sistema interno (`6a2aa40`).
+- **TESTAR de novo:** depois desse deploy, o rodapé publicado não mostra mais o link, e `/login` continua 404. O subdomínio https://mfv.edivaldodev.online aponta para o mesmo serviço do Render.
+- **DECIDIR:** mantido.
 
 ## Conclusão
 
@@ -104,4 +105,4 @@ A A2 cumpre o guia:
 - A identidade visual é uma só em todas as páginas.
 - O site publicado no Render passou nos mesmos testes do site local.
 
-Ficam as quatro pendências acima. Nenhuma impede a navegação.
+Ficam as três pendências acima. Nenhuma impede a navegação.
